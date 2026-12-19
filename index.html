@@ -629,43 +629,6 @@
     box-shadow:0 4px 14px rgba(10,132,255,0.18);
   }
 
-  /* ---------- Digital Product tab (new) ---------- */
-  .shop-mode-tabs{
-    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px;
-  }
-  .shop-mode-tab{
-    padding:12px 10px;border-radius:16px;border:1px solid var(--border-glass);
-    background:var(--panel);color:var(--text-muted);cursor:pointer;
-    font-family:var(--font-display);font-weight:700;font-size:14px;letter-spacing:0.01em;
-    backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);transition:all .18s;
-  }
-  .shop-mode-tab.active{
-    border-color:var(--accent-gold);color:#FFFFFF;
-    background:linear-gradient(90deg,var(--accent-blue),var(--accent-cyan));
-    box-shadow:0 6px 18px rgba(10,132,255,0.18);
-  }
-  .digital-cats{
-    display:none;flex-wrap:wrap;gap:8px;margin:2px 0 14px;
-  }
-  .digital-cats.shown{display:flex;}
-  .digital-cat{
-    padding:8px 16px;border-radius:999px;border:1px solid var(--border-glass);
-    background:var(--panel);color:var(--text-muted);cursor:pointer;
-    font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:0.01em;
-    backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);transition:all .18s;
-    white-space:nowrap;
-  }
-  .digital-cat.active{
-    border-color:var(--accent-gold);color:#FFFFFF;
-    background:linear-gradient(90deg,var(--accent-blue),var(--accent-cyan));
-    box-shadow:0 4px 14px rgba(10,132,255,0.18);
-  }
-  .digital-icon{line-height:1;display:flex;align-items:center;justify-content:center;height:52px;width:52px;margin:0 auto;background:#FFFFFF;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.14);}
-  .digital-icon img{width:32px;height:32px;display:block;}
-  .digital-icon svg{width:30px;height:30px;display:block;}
-  .selected-game-header .digital-icon{height:30px;width:30px;}
-  .selected-game-header .digital-icon img{width:20px;height:20px;}
-  .selected-game-header .digital-icon svg{width:20px;height:20px;}
   .tab-diamond{width:13px;height:13px;vertical-align:-2px;margin:0 1px;display:inline-block;}
 
   .price-notice{
@@ -1000,21 +963,6 @@
     box-shadow:0 8px 22px rgba(255,45,120,0.18), 0 0 0 1px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.32);
   }
   .pack-card.selected .pc-price{color:var(--accent-cyan);font-weight:700;}
-  /* Out-of-stock packs (Admin switched off): greyed out, not clickable. */
-  .pack-card.out-of-stock{opacity:.55;cursor:not-allowed;}
-  .pack-card.out-of-stock:active{transform:none;}
-  .pack-card.out-of-stock:hover{transform:none;border-color:var(--border-glass);}
-  .pack-card .pc-oos{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;background:rgba(255,59,48,.14);color:#ff453a;font-size:11px;font-weight:700;}
-  /* Key delivery time (buy-on-demand: key is bought after the order). */
-  .key-delivery-note{margin:10px 2px 4px;padding:10px 12px;border-radius:12px;background:rgba(255,204,0,.12);border:1px solid rgba(255,204,0,.35);color:var(--text-primary);font-size:13px;line-height:1.5;}
-  .pc-instant{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:rgba(46,204,113,.16);border:1px solid rgba(46,204,113,.5);color:#2ecc71;font-size:11.5px;font-weight:700;}
-  .wallet-amounts{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;}
-  .wallet-amt{padding:8px 14px;border-radius:999px;border:1px solid rgba(127,127,127,.4);background:transparent;color:var(--text-primary);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font-body);}
-  .wallet-amt.active{border-color:var(--accent-gold);color:var(--accent-gold);}
-  .wallet-balance{text-align:center;padding:14px;border-radius:14px;background:rgba(255,204,0,.08);border:1px solid rgba(255,204,0,.3);margin-bottom:12px;}
-  .wallet-balance .lbl{font-size:12px;color:var(--text-muted);}
-  .wallet-balance .num{font-size:26px;font-weight:800;color:var(--accent-gold);}
-  #restOfForm.wallet-pay .pay-number,#restOfForm.wallet-pay #uploadBox{display:none;}
   .pack-card{position:relative;overflow:visible;}
   .pack-card .pc-best-badge{
     position:absolute;top:-9px;left:50%;transform:translateX(-50%);
@@ -1172,8 +1120,6 @@
   .theme-toggle .theme-divider{width:1px;height:22px;background:var(--border-glass);margin:0 2px;flex-shrink:0;}
   #headerLoginBtn{font-family:var(--font-display);font-weight:800;font-size:15px;}
   #headerLoginBtn.logged-in{background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));color:#FFFFFF;}
-  #walletHeaderBtn{width:auto;height:32px;padding:0 11px;border-radius:999px;font-size:12.5px;font-weight:800;gap:5px;}
-  #walletHeaderBtn span{font-size:12px;}
   .icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
 
   /* Username lookup */
@@ -1630,7 +1576,6 @@
 
 <div class="theme-toggle" id="themeToggle">
   <button type="button" id="headerLoginBtn" title="Google နဲ့ Login ဝင်မယ်" aria-label="Google နဲ့ Login ဝင်မယ်"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-  <button type="button" id="walletHeaderBtn" title="Wallet" aria-label="Wallet">👛 <span id="walletHeaderBalance">—</span></button>
   <span class="theme-divider" aria-hidden="true"></span>
   <button type="button" id="darkBtn" title="Dark mode" aria-label="Dark mode">
     <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
@@ -1703,7 +1648,7 @@
 
   <div class="hero">
     <h1>King Games-Shop</h1>
-    <p>Game Top-up နဲ့ Digital Product ကို အမြန်ဆုံး၊ စိတ်ချရဆုံး ဝန်ဆောင်မှု</p>
+    <p>Game Top-up ကို အမြန်ဆုံး၊ စိတ်ချရဆုံး ဝန်ဆောင်မှု</p>
   </div>
 
   <div class="main-tabs" id="mainTabsRow">
@@ -1734,54 +1679,6 @@
 
     <div id="screenGames" class="wizard-screen active">
     <div class="section-label" id="gameSelectLabel"><span class="num">1</span> ဂိမ်း ရွေးရန်</div>
-    <div class="shop-mode-tabs" id="shopModeTabs">
-      <button type="button" class="shop-mode-tab active" data-mode="game">🎮 Game Top-up</button>
-      <button type="button" class="shop-mode-tab" data-mode="digital">💎 Digital Product</button>
-    </div>
-    <div class="digital-cats" id="digitalCats">
-      <button type="button" class="digital-cat active" data-dcat="all">အားလုံး</button>
-      <button type="button" class="digital-cat" data-dcat="telegram">✈️ Telegram</button>
-      <button type="button" class="digital-cat" data-dcat="ai">🤖 AI</button>
-      <button type="button" class="digital-cat" data-dcat="design">🎨 Design</button>
-      <button type="button" class="digital-cat" data-dcat="vpn">🛡️ VPN</button>
-    </div>
-    <div class="server-grid game-select-grid" id="digitalGrid" style="display:none;">
-      <div class="server-card" data-game="telegram" data-dcat="telegram">
-        <div class="server-icon"><span class="digital-icon"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram" loading="lazy" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/telegram.svg'"></span></div>
-        <div class="server-name">Telegram Premium</div>
-        <div class="server-sub">Telegram Premium • Gift</div>
-      </div>
-      <div class="server-card" data-game="gemini" data-dcat="ai">
-        <div class="server-icon"><span class="digital-icon"><img src="https://cdn.simpleicons.org/googlegemini/4285F4" alt="Gemini" loading="lazy" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/googlegemini.svg'"></span></div>
-        <div class="server-name">Gemini AI Pro</div>
-        <div class="server-sub">Google AI Pro • Gemini Advanced</div>
-      </div>
-      <div class="server-card" data-game="chatgpt" data-dcat="ai">
-        <div class="server-icon"><span class="digital-icon"><img src="https://cdn.simpleicons.org/openai/000000" alt="ChatGPT" loading="lazy" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/openai.svg'"></span></div>
-        <div class="server-name">ChatGPT Plus</div>
-        <div class="server-sub">OpenAI • Plus</div>
-      </div>
-      <div class="server-card" data-game="claude" data-dcat="ai">
-        <div class="server-icon"><span class="digital-icon"><img src="https://cdn.simpleicons.org/anthropic/D97757" alt="Claude" loading="lazy" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/anthropic.svg'"></span></div>
-        <div class="server-name">Claude Pro</div>
-        <div class="server-sub">Anthropic • Pro</div>
-      </div>
-      <div class="server-card" data-game="canva" data-dcat="design">
-        <div class="server-icon"><span class="digital-icon"><img src="https://cdn.simpleicons.org/canva/00C4CC" alt="Canva" loading="lazy" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/canva.svg'"></span></div>
-        <div class="server-name">Canva Pro</div>
-        <div class="server-sub">Canva • Pro</div>
-      </div>
-      <div class="server-card" data-game="express" data-dcat="vpn">
-        <div class="server-icon"><span class="digital-icon"><img src="https://cdn.simpleicons.org/expressvpn/DA3941" alt="ExpressVPN" loading="lazy" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/expressvpn.svg'"></span></div>
-        <div class="server-name">ExpressVPN</div>
-        <div class="server-sub">ExpressVPN • PC / Mobile</div>
-      </div>
-      <div class="server-card" data-game="nord" data-dcat="vpn">
-        <div class="server-icon"><span class="digital-icon"><img src="https://cdn.simpleicons.org/nordvpn/4687FF" alt="NordVPN" loading="lazy" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/nordvpn.svg'"></span></div>
-        <div class="server-name">NordVPN</div>
-        <div class="server-sub">NordVPN • PC / Mobile</div>
-      </div>
-    </div>
     <div class="server-grid game-select-grid" id="gameGrid">
       <div class="server-card" data-game="mlbb">
         <div class="server-icon">
@@ -1922,10 +1819,7 @@
         <div class="pay-chip" data-method="WavePay"><img class="pc-logo" src="data:image/webp;base64,UklGRjQFAABXRUJQVlA4ICgFAACQGwCdASpgAGAAPm0ylkekIqIhKB44mIANiWpEdyFrnn+S/kBsxvWuKF5b5juQ7OLyS+0D3yf132AfjP0I9wB+w/7M9g/0AP2N6x/9jPYA/YD0vf23+CT+2/6X90fgJ/bDAws5vCHwL+zcQDvyxAuvv8hnMMZlxE94r+P/7TkJaAH8h/pf+k+7f49/oD0DfSX/U9wr9U/+QPaSwj4PSwbzw+Go7aiCKI/apn1P1KJhnmGyKQsrQyGJL7DAL7LhJ47medYGc3OC6mgw9UbZJNmuhsuhDYLSw7xU5C8z2ByjMqhf3BAAAP74MsIAP/FHf/FHVTQBtei0CEAA/XiduWlCYpOOyjzVCVYIU632OL/+U8F7aTtjZ8q2eu3U2yTrkF3yjyK1Nd2PSWgQRTzehDdZTX6XP5odfATWx0SfzDIKJs4Ef+h1heWFvMdfAgt25bfIhn/+6UsBYSeuMTeeQ+xO2I4ZVdwOf+pWrGYNJAAePMStGOkoUNJFrJdDCPCOiPpFDHjlg81DsXiexD8PTybI0L3FeTB75d5mR7OhAMgtKYUnijHTjOo+1qk3a8UeQKVduzvLbLLF4aNSFaN2ITWn12f7gkKVByZCUv7r7YVMIkiAblVMme99FwcFrhp8JhU6LAcJ6ILxwqD2PDevTPSdClufz0OaUPaS31gj+9om/QH9p9YLpM0wCWbJ4vLeV4a008x/7V7o5iWnToxoIo6uJi2+rXKKdgXojA/l31nHPIGf+JNZLzlt/ord3joxgbmHz3ZenfLlXAWV1IyE8cVlR8+m3Vx4V37eaDY9GSvUsu3/x68yrrP+ZfkuhIfVrwcZeyeqgt81Xbf+E7kbjP7uHs6edVpM9f989dgrnfUX/7G27Rn44WSq2uZf9DQa0VFvzDz/nDaSbRf//c0RE92EyfpL8/TRT3TrMwXIfMR40MJ12/H5OsqFhZtOJ7XA5r/rXrq9sOiO+1pheUMsT0FUy8/wFwcAIWt24B3SqUZg40WOMCS2O+ZxqqFj/gf9wZ3aqFm1MjOdYbwvwqwUry8wbxdRQAYykhZ8QFxaK7qx/HtoFpXtuqPAXp2Dnv3g1o+XYQ8V1rxGhHUpB+QwKDsMS8GKQsJfHZ5+I5mj0u7zZ+Hcf1eMhVFpKEZ2THlCBd7BfO0TmqVuf/vDoSMHvAC0P7MKxRvN0f60ehi4O8l8Gh0rnVo/Ns4uQQcqCJPq8x+MTfivuYH+EovkPBE4szekur3tfjVd1XIgbaJ4/9tbJ9J+EG0uuIZNxuNDZlpCfcOT/71//a+8rDoEhA+ECMrlSqL/Bb//MyvjA0vvxuk4h1rtALK6Bmke/X+kBaOxM8OopALv/Du8bzqFIFp1zUEzy/MAkFTsZE/Lor/qykjYGnl+9DxwH8d4ur/5KEf4zx5vATbbLuURCWeR/YjDlxhmsNp3RvkZDHrzuEu3hdb6y8xFdHoalwY0Ou8QlyWbY0qEnmLN8znVqgeLuV42Cgi3Q6XB9gD7phm29sV6ARLlB8tB4qgJrZ4DfLAfXR+4/Vn8PVm+kX9ku2yMg3B/ld1szwOUGlmSXvv3zlWvOj6sogGuXVnZP5VGN9y+ID1hERPdhMn+Ytg/VSxOw/o/uUweaThpXfwZSkNFrWWaOFzhbvPI6t93V67T58eXuGsQw/ufkrTgbB8jriNkFscSrjj8Pr1q2sClU+VTE7IYRO8h20JXN9pi5gM5SzXJv5P9uaVdh98hhisyNW13t3QC8BjDo0SRNAAAAAA=" alt="Wave Pay">Wave Pay</div>
         <div class="pay-chip" data-method="AYAPay"><img class="pc-logo" src="data:image/webp;base64,UklGRnwEAABXRUJQVlA4IHAEAABQGQCdASpgAGAAPm0uk0WkIqGYCc2MQAbEsjZfMATQ8m3y/KBcad+OQDQhye6TniAdO/zJ/sV6vPpA9AD+zf47rWv1m9gDy1PZX/cb9o/a3vCv9FXeb/Xd6GMNJsiq4fMzAQIjuyONTlZjfY+C/67i/yHGE7hg8loNfskvcU1ZTVpPO9E+NRpMRwcugeBFKXwXnEVTVHGkegx6lcJRSKhJTMVV6PczVPkZ1cGge/H/4A9f+QuHdUsMLfwjIvM3cqfUL2QAaOOLRb/symO2SQdF01IAAP7848eKB7kbsb6tkulnAW9hHESH/k7STAxuQ+BeKuzYDg1Bna1vuC+gv98YuKQ6zh1TIyW3wdPNcUc1S9iVq4YydzF9AZBYSfWk8gy8Wc6ttxLJC7+rGVJYB6+1VwWECp/zYWCzsewWGiQpJCtDaGv3F7aag4nU2rUuJlOeV4Prfnm/KhJf0/VxV5rs0y5tjUlE/fWxknaiz8G5WcaH8Hzfje6dwodGqTpeFjeW69cyHrjbjg/+dNZSCNu6IG3VpUjPm/pNg1H1FSFV+RH2izJz38OxE64guD6ysj2/Po4d4+lgp/AhRkEkCGT6aaNlBoE2hdYme4ROZVXulgvTb9chGL/TphloaNdbkHrPS2B6u+m+C//ra8SH6r5gjr6b0CXG+SdYYw09RZbB+xuW4w+J2rrjxHi2eWqpb0GpiY2gFvxP1mXxebJ3gN0UK5LkL77fTjsivmvZ29+df/hLMRd1ohZVbJQXnCcalPJZfRg8Gt1mq9Pm5LDA+JL/+99o8p4H/HIPW1Yq8fc3ZiBictpGZNkJjA/jV0fdOzYXC/lEU98wJ7aB1cWomku0G0xD/LjPRFAN90dyNAUN7ohF49kMIMMgLCwXjYMyQ2dNQmZxTijeJp8xMLKw0OQXvPE+wBVv5ZohhyFP336FHuybo8XjsdjBIEL+jL5uzKhISZc/pu3bwWas8qc2GpKfTdY4r9gwGnSNAyGaoE4XTJLZck7c+mn64jH/6Mpq0l5Lf/V+NSPDDNEewuwP1/SVsVzUkXts/Y3K1hO0BMHCdgNp4NQ/qZH35QyaHx3/K4IjbEkhtDFrWJIC9fD83vH2hlEqdXQSjksW8Fhqpv7SnMd3BGXh2T1Fro4CSUIkkoy9l8QAZDry1czb35abxx2B82x7t7eOmHy04eTRvZ6o7fRia51eLxtxbkEM1ZTB1d+c4rxTHq9ddK0j907DLJQV5X5LHXBeNEt1CFlA15hdYnODnudcoFyWHtdTALdMEhFufjQlmCgP2HC6IDYIDJr2aFEikbDhE0z9Kje5u3MREKipjx8zhUx9+98x9ztJX7X3cHCQhbc7Cyhnwz7+jrR9jXpNf8di78fn4mWTctITklqXYQcdQpaIK6Fq6b9/5pVCry/2392KhkoQAAf94lCx3PXtEuHjnTTpNW96AA6f/G56B76FTiCYZc5ecdMHXBfLEH0GF3wfCLOG4loHizJa/oNwVYZOpQOJXW9BBBkAAA==" alt="AYA Pay">AYA Pay</div>
         <div class="pay-chip" data-method="UABPay"><img class="pc-logo" src="data:image/webp;base64,UklGRjQFAABXRUJQVlA4ICgFAADQGwCdASpgAGAAPm0ykkakIyGhJltuCIANiWUAS6JCA22/PgWTJgLvX3/Y+hk8b+yecd+2H378wPyZ1hX+Nf378pvyx5CflH9I/4f2n+kd/JejHbR/ljzMPgHsAfnL/i+mP9Hedz6F/8P+O+Ab9V/TA9kJxeDgQ7Do0mMqv7FhIY8NIqaElCVwnWz1oJYKm0tJaDjMX1IAcu+53E5OnxoHAKQqvr8JnKWzi0hVDZVoHv93am40jIJRi6oDegaK0Ase9YPDOk1D8xEzUvc2h0QUOEpqwPXSNnBBdfpx0tKqBhDYR1BeuyAA/vySAp5rD819p/Q8RISoj6Nkymqvq/VoLrR7J2jSUrO0olOfET1Xsv5+guVU3qw3LpSupqHOrB6jsb2A+IzGAFkYf+UKtBExancJ8bNNhdsYhY35aM4+lv19JblSIRp8th+j7XNuBnO0XuUZYVIIUX7SPiEFR5AlXBfIRChE1GLOygz2/gPM+poi3qQ0uq6qjl5xXCQakl4PwTGX/v+a00RPUJyi7/sW50sBdbYgT72FBL9cB7ezILkWljIMIZni8CKwUYWRCSjc6rGI9KMCssr+X/U+3uzRScWv1xVjp2UVUPh8d+Xl1M33WvNH//mHBkrO3log633MjDe6g+vprn3N/hauWhS2mxUCnaxRx099UtdrDzaDu9iFI5dYJflrOLjyURE9xTzx//kRMlVdO//HtkdYTGZfGW5pLZKUXXcCGZUMevYAC5pW4AHuyBkBq7A5I4Qcit3DQwnxXSU+YBDmTGsOvQ0bX8LDWhpnZ5NYRSz02IcSdMM3AYVzzfMI7hbc7WPXVjRZURvC7ySsCWUBR4cUsfQ8sW+yJCDl42IbAvnJPBVd0pq6QItsxbrTZptwIhxH1cUoJ7pGjwYJJ72uPNKojfeujbBDMCPzhbDNPt8tqgpVXahkXNyStHIl7p+m/QQsR08Xp+ym0AB+f+WaocBdlR/1BUjOOn5wZNaIPe8briE3DJOU+YGzELtivXmj/d9ZOYf2R1FoJG9NFw+SCKf/IPaYH/DIT4MWdSP1By3lwzUdd3j9NxcZbJ+951pFjEBMMP4KYEplovUOp813QpN9sQDelGdanXCBbPaO/MSnclXlyVGe3yKEmKO5O5GPjsM1rxSikewz2v8/e/6+mUpx/DsQAk7uIC1z9auV5G7sGPjEL5B+B6q85KZL2sn7yZSgrlvzNRmk/Zv5iHVdh/RIQTd+wwD2P7YeNtDtv/+hCp2XDikR+l3SCtr1ISUatrv9qNj6JTBk0kruxrfqzmF1Ay06wE2YASecuXog1z1obBZZQ7GiJvAO/uHS26Dmb3+FjJQfylzIZt7/18rUVEBp4msZGrVyD+E4dLVAxdo9J8wzcqjtLwf+679TfC+5V0JgrktVi02h1rgcRekoZGWke1+CubP68UKO9qFm9MEIiXbr8GcK4nH81mDzTf0SU0/Cn5/vlhEyThBEY8H/p93z4Fo/k+KcQHJXXnPy1vMdcCglbNUn665KccPQG2OdqzgDi/MY6szTHEY1ORJ52+y5UnNOBp1TGW+qmunElk9f3vjWydrKO2Na/ejwN6E8yr/cSxHy7YbKRLKKl1EJA1RiR8mqV4cehb7hX9W2JfVLG5wHfgDrEu+9edgZH3iZaBHDqI3f1pjvz37lkJnl4X8glWcBH0cj+DCsA6ga/yWyXb7EK06SqsCdwAnTKy+FLO2+2/tAutvx4ONrN11WVxxIZjzpNSuge6TAAAA=" alt="UAB Pay">UAB Pay</div>
-        <div class="pay-chip" data-method="wallet">👛 Wallet</div>
       </div>
-
-      <div class="hint" id="walletPayHint" style="display:none;margin-bottom:14px;">👛 Wallet လက်ကျန်: <b id="walletPayBalance">—</b> — မလုံလောက်ရင် အပေါ်က 👛 Wallet ခလုတ်ကနေ ငွေဖြည့်ပါ။</div>
 
       <div class="pay-number">
         <div class="pay-number-left">
@@ -2141,41 +2035,6 @@
     </div>
   </div><!-- /trackTabPanel -->
 
-  <!-- WALLET MODAL — opened from the header 👛 button, next to Login -->
-  <div class="modal-overlay" id="walletModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>👛 Wallet</h3>
-        <button type="button" class="modal-close" id="walletModalCloseBtn" aria-label="Close">
-          <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <!-- ===== Wallet: top-up balance, pay from balance ===== -->
-      <div class="card" id="walletCard" style="margin:0;">
-        <div class="section-label"><span class="num">👛</span> Wallet <span id="walletLiveBadge" class="live-badge" style="display:none;">Live</span></div>
-        <div class="wallet-balance"><div class="lbl">လက်ကျန် Balance</div><div class="num" id="walletBalanceBig">—</div></div>
-        <p class="hint" style="text-align:left;margin:0 0 12px;">Wallet သုံးဖို့ Google/Email နဲ့ Login ဝင်ရပါမယ် — Login ဝင်ထားရင် Balance က ဘယ် Device ကနေမဆို ပြန်ရပါတယ်။ ငွေကြိုဖြည့်ထားရင် Order တင်တိုင်း Balance ထဲက ဖြတ်ပါတယ် — ငွေလွှဲပြေစာ ထပ်တင်စရာ မလိုပါဘူး။ Stock ရှိတဲ့ Product ဆိုရင် Key ကို ချက်ချင်း ရပါမယ်။</p>
-        <div class="field">
-          <label>ဖြည့်မယ့် ပမာဏ (Ks)</label>
-          <div class="wallet-amounts" id="walletAmounts"></div>
-          <input type="number" id="topupCustomAmount" placeholder="တခြား ပမာဏ ရိုက်ထည့်ပါ — ဥပမာ 27500" min="1" inputmode="numeric">
-        </div>
-        <div class="field">
-          <label for="topupMethod">ငွေလွှဲနည်း</label>
-          <select id="topupMethod"><option value="KBZPay">KBZPay</option><option value="WavePay">WavePay</option><option value="AYAPay">AYAPay</option><option value="UABPay">UABPay</option></select>
-        </div>
-        <p class="hint" style="text-align:left;margin:0 0 12px;">ငွေလွှဲရန် — KBZPay / WavePay: <b>09 446 627 892</b> / <b>09 440 147 197</b> (Order တင်တဲ့ ဖုန်းနံပါတ်တွေနဲ့ အတူတူပါ)</p>
-        <div class="upload-box" id="topupUploadBox">
-          <input type="file" id="topupReceipt" accept="image/*">
-          <div class="upload-text" id="topupUploadText">ငွေလွှဲပြေစာ Screenshot ကို နှိပ်ပြီး တင်ပါ</div>
-        </div>
-        <button type="button" class="submit-btn" id="topupSubmitBtn" style="margin-top:12px;">💰 ငွေဖြည့်မည်</button>
-        <div class="hint" id="topupMsg" style="display:none;margin-top:10px;"></div>
-        <div class="section-label" style="margin-top:18px;"><span class="num">🧾</span> ငွေဖြည့်မှတ်တမ်း</div>
-        <div id="topupHistoryList"><div class="hint">မှတ်တမ်း မရှိသေးပါ</div></div>
-      </div>
-    </div>
-  </div>
 
 </div><!-- /pageHome -->
 
@@ -2926,7 +2785,6 @@ if (auth) {
         // so their `let` bindings are initialised before we call them.
         setTimeout(() => {
           try { if (typeof startLiveHistory === 'function') startLiveHistory(savedPlayerId()); } catch (e) { console.warn('Auth history reload failed:', e); }
-          try { if (typeof startWalletListeners === 'function') startWalletListeners(); } catch (e) { console.warn('Wallet listeners failed:', e); }
         }, 0);
       }
     });
@@ -3365,154 +3223,6 @@ let PACKS = [];
 let PACKS_HOK = [];
 let PACKS_PUBG = [];
 let PACKS_MAGICCHESS = [];
-// ---------- Digital Product packs (fallback — Sheet tab မရှိသေးလို့) ----------
-// ဈေးနှုန်းများသည် စမ်းသပ်ဈေး (2026-11-22 ဈေးကွက် ဈေးအခြေခံ) — supplier ဈေး
-// ရပြီးရင် ဒီနေရာမှာ (သို့) Google Sheet tab အသစ်မှာ ပြင်ပါ။ VPN ဈေးက
-// ခန့်မှန်းဈေးသက်သက်ဖြစ်ပြီး supplier နဲ့ အတည်ပြုပြီးမှ ရောင်းပါ။
-const DIGITAL_GAMES = ['telegram', 'gemini', 'chatgpt', 'claude', 'canva', 'express', 'nord'];
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DIGITAL_INFO = {
-  telegram: { name: 'Telegram Premium', field: 'telegram', fieldLabel: 'Telegram Username', placeholder: 'ဥပမာ @username', inputmode: 'text', maxLength: 33, packLabel: 'Telegram Premium Pack ရွေးရန်' },
-  gemini: { name: 'Google AI Pro (Gemini)', field: 'email', fieldLabel: 'Gmail', placeholder: 'ဥပမာ name@gmail.com', inputmode: 'email', maxLength: 60, packLabel: 'Gemini AI Pack ရွေးရန်' },
-  chatgpt: { name: 'ChatGPT Plus', field: 'email', fieldLabel: 'Gmail', placeholder: 'ဥပမာ name@gmail.com', inputmode: 'email', maxLength: 60, packLabel: 'ChatGPT Plus Pack ရွေးရန်' },
-  claude: { name: 'Claude Pro', field: 'email', fieldLabel: 'Gmail', placeholder: 'ဥပမာ name@gmail.com', inputmode: 'email', maxLength: 60, packLabel: 'Claude Pro Pack ရွေးရန်' },
-  canva: { name: 'Canva Pro', field: 'email', fieldLabel: 'Email', placeholder: 'ဥပမာ name@gmail.com', inputmode: 'email', maxLength: 60, packLabel: 'Canva Pro Pack ရွေးရန်' },
-  express: { name: 'ExpressVPN', field: 'email', fieldLabel: 'Email', placeholder: 'ဥပမာ name@gmail.com', inputmode: 'email', maxLength: 60, packLabel: 'ExpressVPN Pack ရွေးရန်' },
-  nord: { name: 'NordVPN', field: 'email', fieldLabel: 'Email', placeholder: 'ဥပမာ name@gmail.com', inputmode: 'email', maxLength: 60, packLabel: 'NordVPN Pack ရွေးရန်' }
-};
-const PACKS_TELEGRAM = [
-  { group: 'Telegram Premium 👑', items: [
-    { label: '1 လ', price: 27500 },
-    { label: '3 လ', price: 62000 },
-    { label: '6 လ', price: 85000 },
-    { label: '1 နှစ်', price: 145000 }
-  ] }
-];
-const PACKS_GEMINI = [
-  { group: 'Google AI Pro (Gemini Advanced)', items: [
-    { label: '1 လ', price: 110000 }
-  ] }
-];
-const PACKS_CHATGPT = [
-  { group: 'ChatGPT Plus', items: [
-    { label: '1 လ', price: 110000 }
-  ] }
-];
-const PACKS_CLAUDE = [
-  { group: 'Claude Pro', items: [
-    { label: '1 လ', price: 110000 }
-  ] }
-];
-const PACKS_CANVA = [
-  { group: 'Canva Pro', items: [
-    { label: '1 လ', price: 10000 },
-    { label: '3 လ', price: 27000 },
-    { label: '6 လ', price: 54000 },
-    { label: '1 နှစ်', price: 102000 }
-  ] }
-];
-// VPN fallback packs — DRAFT prices only (retail-based estimates, NOT
-// verified reseller prices). Set the real prices in the Admin panel
-// (Digital tab); the Admin catalog overrides these as soon as it is saved.
-// Groups carry .server = the Platform (PC / Mobile); the pack grid shows
-// only the groups of the Platform the customer picked.
-const PACKS_EXPRESS = [
-  { server: 'PC', group: 'ExpressVPN — PC 💻', items: [
-    { label: '1 လ', price: 65000 },
-    { label: '3 လ', price: 175000 },
-    { label: '1 နှစ်', price: 450000 }
-  ] },
-  { server: 'Mobile', group: 'ExpressVPN — Mobile 📱', items: [
-    { label: '1 လ', price: 45000 },
-    { label: '3 လ', price: 120000 },
-    { label: '1 နှစ်', price: 320000 }
-  ] }
-];
-const PACKS_NORD = [
-  { server: 'PC', group: 'NordVPN — PC 💻', items: [
-    { label: '1 လ', price: 65000 },
-    { label: '3 လ', price: 170000 },
-    { label: '1 နှစ်', price: 380000 }
-  ] },
-  { server: 'Mobile', group: 'NordVPN — Mobile 📱', items: [
-    { label: '1 လ', price: 40000 },
-    { label: '3 လ', price: 110000 },
-    { label: '1 နှစ်', price: 280000 }
-  ] }
-];
-
-// ---------- Digital catalog from Admin (Firestore) — no Sheet ----------
-// The Admin panel (admin__5-digital.html) keeps digital sell prices in
-// config/digitalCatalog, so a price change applies instantly without
-// touching this file or the Sheet. Shape:
-//   config/digitalCatalog { products: { telegram: [{group, items:[{label, price, active}]}...] } }
-// Fallback chain: Firestore -> localStorage cache (kds_digitalCatalog) ->
-// the PACKS_* lists baked into this file. Costs are NEVER read here — they
-// live in config/digitalCosts (admin only).
-let DIGITAL_CATALOG = null;
-try {
-  const cachedCatalog = JSON.parse(localStorage.getItem('kds_digitalCatalog') || 'null');
-  if (cachedCatalog && typeof cachedCatalog === 'object') DIGITAL_CATALOG = cachedCatalog;
-} catch (e) { /* corrupted cache — ignore, Firestore/fallback take over */ }
-// ---------- Key stock counts (public — counts only, never the keys) ----------
-// config/digitalCatalog.stock: { "game|server|label": n }. The Admin keeps
-// these counts in sync with config/digitalKeys; the storefront only reads
-// them to show the "instant" badge.
-let DIGITAL_STOCK = {};
-try { DIGITAL_STOCK = JSON.parse(localStorage.getItem('kds_digitalStock') || '{}') || {}; } catch (e) { DIGITAL_STOCK = {}; }
-function stockKey(game, server, label) { return game + '|' + (server || '') + '|' + label; }
-function stockCount(game, server, label) {
-  const v = DIGITAL_STOCK[stockKey(game, server, label)];
-  return typeof v === 'number' ? v : 0;
-}
-
-function digitalCatalogPacks(game, fallback) {
-  const entry = DIGITAL_CATALOG && DIGITAL_CATALOG[game];
-  // No catalog entry at all -> baked-in fallback prices. But once the Admin
-  // has saved this product, its entry is authoritative: an empty list means
-  // "nothing for sale" (shows "Pack မရှိသေးပါ"), NOT the fallback prices —
-  // otherwise packs the Admin switched off would come back. Items the Admin
-  // switched off stay in the list with active:false so the shop shows them
-  // greyed out as "ပစ္စည်းပြတ်နေပါတယ်" instead of hiding them.
-  if (!Array.isArray(entry)) return fallback;
-  return entry
-    .map(g => ({
-      group: g.group,
-      server: g.server || null,
-      items: (Array.isArray(g.items) ? g.items : []).filter(it =>
-        it && typeof it.label === 'string' &&
-        typeof it.price === 'number' && it.price > 0)
-    }))
-    .filter(g => g.items.length);
-}
-async function loadDigitalCatalog() {
-  try {
-    if (typeof db === 'undefined' || !db) return;
-    const snap = await db.collection('config').doc('digitalCatalog').get();
-    if (!snap.exists) return;
-    const data = snap.data() || {};
-    if (data.products && typeof data.products === 'object') {
-      DIGITAL_CATALOG = data.products;
-      try { localStorage.setItem('kds_digitalCatalog', JSON.stringify(data.products)); } catch (e) {}
-    }
-    // Product meta (names, categories, logos, platforms, key flag) — this is
-    // what lets the Admin add a brand or change variants without a file edit.
-    // Stock counts (public — counts only, never the keys).
-    if (data.stock && typeof data.stock === 'object') {
-      DIGITAL_STOCK = data.stock;
-      try { localStorage.setItem('kds_digitalStock', JSON.stringify(data.stock)); } catch (e) {}
-    }
-    if (data.meta && typeof data.meta === 'object') {
-      DIGITAL_META = data.meta;
-      try { localStorage.setItem('kds_digitalMeta', JSON.stringify(data.meta)); } catch (e) {}
-      renderDigitalGridFromMeta();
-    }
-    if (typeof currentGame !== 'undefined' && currentGame && isDigitalGame(currentGame)) buildPackDropdown();
-  } catch (err) {
-    console.error('Digital catalog load failed — fallback prices in use:', err);
-  }
-}
-loadDigitalCatalog();
 
 // ---------- Shop open / close (Admin toggle) ----------
 // config/shopStatus: { open: true/false, message: '' }. Public read,
@@ -3558,244 +3268,6 @@ function loadShopStatus() {
 }
 loadShopStatus();
 
-// ---------- Wallet: top-up balance + pay from balance ----------
-// Balance is DERIVED, never stored: approved top-ups minus wallet-paid
-// orders (pending + completed). A rejected wallet order frees the money
-// again automatically, because rejected orders are excluded from the
-// spend sum. No balance document exists, so a customer can never edit
-// a balance directly — creating an order is the only way to spend.
-let walletSettingsAmounts = [50, 500, 1000, 5000, 10000];
-let myTopups = [];
-let myWalletOrders = [];
-let walletBalance = 0;
-let walletListeningUid = null;
-let walletUnsubs = [];
-function computeWalletBalance() {
-  const topped = myTopups.filter(t => t.status === 'approved').reduce((s, t) => s + (Number(t.amount) || 0), 0);
-  const spent = myWalletOrders.filter(o => o.status === 'pending' || o.status === 'completed').reduce((s, o) => s + (Number(o.totalPrice) || (Number(o.packPrice) || 0) * (Number(o.quantity) || 1)), 0);
-  walletBalance = topped - spent;
-  const big = document.getElementById('walletBalanceBig');
-  if (big) big.textContent = walletBalance.toLocaleString() + ' Ks';
-  // Header pill shows the balance only for a real login; guests see '—'.
-  const hb = document.getElementById('walletHeaderBalance');
-  if (hb) hb.textContent = isLoggedInUser() ? walletBalance.toLocaleString() + ' Ks' : '—';
-  const hint = document.getElementById('walletPayBalance');
-  if (hint) hint.textContent = walletBalance.toLocaleString() + ' Ks';
-  return walletBalance;
-}
-function renderWalletAmounts() {
-  const wrap = document.getElementById('walletAmounts');
-  if (!wrap) return;
-  wrap.innerHTML = '';
-  walletSettingsAmounts.forEach(a => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'wallet-amt';
-    b.textContent = Number(a).toLocaleString();
-    b.addEventListener('click', () => {
-      document.getElementById('topupCustomAmount').value = a;
-      wrap.querySelectorAll('.wallet-amt').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-    });
-    wrap.appendChild(b);
-  });
-}
-async function loadWalletSettings() {
-  try {
-    const cached = JSON.parse(localStorage.getItem('kds_walletAmounts') || 'null');
-    if (Array.isArray(cached) && cached.length) { walletSettingsAmounts = cached; renderWalletAmounts(); }
-  } catch (e) {}
-  if (typeof db === 'undefined' || !db) return;
-  try {
-    const snap = await db.collection('config').doc('walletSettings').get();
-    if (snap.exists) {
-      const d = snap.data() || {};
-      if (Array.isArray(d.amounts) && d.amounts.length) {
-        walletSettingsAmounts = d.amounts.map(Number).filter(n => n > 0);
-        try { localStorage.setItem('kds_walletAmounts', JSON.stringify(walletSettingsAmounts)); } catch (e) {}
-        renderWalletAmounts();
-      }
-    }
-  } catch (err) { console.error('Wallet settings load failed — defaults in use:', err); }
-}
-loadWalletSettings();
-renderWalletAmounts();
-function renderTopupHistory() {
-  const list = document.getElementById('topupHistoryList');
-  if (!list) return;
-  if (!myTopups.length) { list.innerHTML = '<div class="hint">မှတ်တမ်း မရှိသေးပါ</div>'; return; }
-  const sorted = [...myTopups].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-  list.innerHTML = sorted.slice(0, 20).map(t => {
-    const badge = t.status === 'approved' ? '✓ Approved' : t.status === 'rejected' ? '✕ Rejected' : '⏳ Pending';
-    const color = t.status === 'approved' ? 'var(--success)' : t.status === 'rejected' ? 'var(--danger)' : 'var(--accent-gold)';
-    return `<div class="os-row"><span class="os-k">${escapeHtml(t.paymentMethod || '')} • ${t.createdAtMs ? new Date(t.createdAtMs).toLocaleString('en-GB', { timeZone: 'Asia/Yangon', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}</span><span class="os-v">${(Number(t.amount) || 0).toLocaleString()} Ks — <b style="color:${color}">${badge}</b></span></div>`;
-  }).join('');
-}
-function startWalletListeners() {
-  if (!currentUid || walletListeningUid === currentUid) return;
-  stopWalletListeners();
-  walletListeningUid = currentUid;
-  if (typeof db === 'undefined' || !db) return;
-  try {
-    // Equality-only queries: no composite index needed.
-    walletUnsubs.push(db.collection('topups').where('ownerUid', '==', currentUid).onSnapshot(snap => {
-      myTopups = snap.docs.map(d => { const t = d.data() || {}; return { ...t, createdAtMs: t.createdAt && t.createdAt.toDate ? t.createdAt.toDate().getTime() : Date.now() }; });
-      computeWalletBalance();
-      renderTopupHistory();
-      const b = document.getElementById('walletLiveBadge'); if (b) b.style.display = '';
-    }, err => console.error('Wallet topups listen failed:', err)));
-    walletUnsubs.push(db.collection('orders').where('ownerUid', '==', currentUid).where('paymentMethod', '==', 'wallet').onSnapshot(snap => {
-      myWalletOrders = snap.docs.map(d => d.data() || {});
-      computeWalletBalance();
-    }, err => console.error('Wallet orders listen failed:', err)));
-  } catch (err) { console.error('Wallet listeners failed:', err); }
-}
-function stopWalletListeners() {
-  walletUnsubs.forEach(u => { try { u(); } catch (e) {} });
-  walletUnsubs = [];
-  walletListeningUid = null;
-}
-document.getElementById('topupReceipt').addEventListener('change', (e) => {
-  const f = e.target.files[0];
-  const t = document.getElementById('topupUploadText');
-  if (t) t.textContent = f ? '✓ ' + f.name : 'ငွေလွှဲပြေစာ Screenshot ကို နှိပ်ပြီး တင်ပါ';
-});
-document.getElementById('topupSubmitBtn').addEventListener('click', async () => {
-  const amount = Math.floor(Number(document.getElementById('topupCustomAmount').value));
-  const method = document.getElementById('topupMethod').value;
-  const file = document.getElementById('topupReceipt').files[0];
-  const msgEl = document.getElementById('topupMsg');
-  const showMsg = (t, ok) => { if (msgEl) { msgEl.style.display = 'block'; msgEl.textContent = t; msgEl.style.color = ok ? 'var(--success)' : 'var(--danger)'; } };
-  if (!isLoggedInUser()) { closeWalletModal(); openLoginPortal(); showToast('Wallet သုံးဖို့ အရင် Login ဝင်ပေးပါ', 'error'); return; }
-  if (!currentUid) { showMsg('Account စစ်ဆေးလို့ မရပါ — Refresh လုပ်ပြီး ထပ်စမ်းကြည့်ပါ', false); return; }
-  if (!(amount > 0)) { showMsg('ဖြည့်မယ့် ပမာဏ ရိုက်ထည့်ပါ', false); return; }
-  if (!file) { showMsg('ငွေလွှဲပြေစာ Screenshot တင်ပေးပါ', false); return; }
-  if (!file.type.startsWith('image/')) { showMsg('ပုံဖိုင် (Image) သာ တင်ပေးပါ', false); return; }
-  const btn = document.getElementById('topupSubmitBtn');
-  btn.disabled = true;
-  const topupId = 'TP' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
-  try {
-    await db.collection('topups').doc(topupId).set({
-      topupId, ownerUid: currentUid, amount, paymentMethod: method, status: 'pending',
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-    const caption = `💰 Wallet ငွေဖြည့်တောင်းဆိုမှု #${topupId}\n👤 UID: ${currentUid.slice(0, 8)}…\n💵 ပမာဏ: ${amount.toLocaleString()} Ks\n💳 နည်းလမ်း: ${method}\n🕒 ${new Date().toLocaleString('en-GB', { timeZone: 'Asia/Yangon' })}`;
-    const fd = new FormData();
-    fd.append('caption', caption);
-    fd.append('photo', file);
-    try { await sendToTelegramWithProgress(fd); } catch (tgErr) { console.error('Top-up Telegram notify failed (request already saved):', tgErr); }
-    showMsg('✓ တောင်းဆိုမှု ပို့ပြီးပါပြီ — Admin Approve လုပ်တာနဲ့ Balance ထဲ ငွေရောက်ပါမယ်', true);
-    document.getElementById('topupCustomAmount').value = '';
-    document.getElementById('topupReceipt').value = '';
-    document.getElementById('topupUploadText').textContent = 'ငွေလွှဲပြေစာ Screenshot ကို နှိပ်ပြီး တင်ပါ';
-    document.querySelectorAll('#walletAmounts .wallet-amt').forEach(x => x.classList.remove('active'));
-  } catch (err) {
-    console.error(err);
-    showMsg('မအောင်မြင်ပါ: ' + err.message, false);
-  } finally { btn.disabled = false; }
-});
-
-// ---------- Wallet modal (header 👛 button, next to Login) ----------
-// Wallet needs a real login (Google/Email) — not a guest account —
-// because a balance must survive browser-data clears and device changes.
-// Google login links the guest account, so a guest's balance follows
-// them when they log in (same UID).
-const walletModal = document.getElementById('walletModal');
-function openWalletModal() {
-  computeWalletBalance();
-  renderTopupHistory();
-  walletModal.classList.add('shown');
-  htmlEl.classList.add('modal-open');
-}
-function closeWalletModal() {
-  walletModal.classList.remove('shown');
-  htmlEl.classList.remove('modal-open');
-}
-document.getElementById('walletModalCloseBtn').addEventListener('click', closeWalletModal);
-walletModal.addEventListener('click', (e) => { if (e.target === walletModal) closeWalletModal(); });
-document.getElementById('walletHeaderBtn').addEventListener('click', () => {
-  if (!isLoggedInUser()) {
-    openLoginPortal();
-    showToast('Wallet သုံးဖို့ အရင် Login ဝင်ပေးပါ', 'error');
-    return;
-  }
-  openWalletModal();
-});
-
-// ---------- Digital product meta (from Admin) ----------
-// config/digitalCatalog.meta: { express: { name, cat, logo, field,
-//   needsKey, platforms: ['PC','Mobile'], active } ... }
-// The Admin edits this; the storefront renders product cards from it, so a
-// new brand or a new variant needs no file edit. When the Admin has never
-// saved meta, DEFAULT_DIGITAL_META below is used instead.
-const DEFAULT_DIGITAL_META = {
-  telegram: { name: 'Telegram Premium', cat: 'telegram', logo: 'https://cdn.simpleicons.org/telegram/26A5E4', field: 'telegram', needsKey: false, platforms: [] },
-  gemini: { name: 'Google AI Pro (Gemini)', cat: 'ai', logo: 'https://cdn.simpleicons.org/googlegemini/4285F4', field: 'email', needsKey: false, platforms: [] },
-  chatgpt: { name: 'ChatGPT Plus', cat: 'ai', logo: 'https://cdn.simpleicons.org/openai/000000', field: 'email', needsKey: false, platforms: [] },
-  claude: { name: 'Claude Pro', cat: 'ai', logo: 'https://cdn.simpleicons.org/anthropic/D97757', field: 'email', needsKey: false, platforms: [] },
-  canva: { name: 'Canva Pro', cat: 'design', logo: 'https://cdn.simpleicons.org/canva/00C4CC', field: 'email', needsKey: false, platforms: [] },
-  express: { name: 'ExpressVPN', cat: 'vpn', logo: 'https://cdn.simpleicons.org/expressvpn/DA3941', field: 'email', needsKey: true, platforms: ['PC', 'Mobile'] },
-  nord: { name: 'NordVPN', cat: 'vpn', logo: 'https://cdn.simpleicons.org/nordvpn/4687FF', field: 'email', needsKey: true, platforms: ['PC', 'Mobile'] }
-};
-let DIGITAL_META = null;
-try {
-  const cachedMeta = JSON.parse(localStorage.getItem('kds_digitalMeta') || 'null');
-  if (cachedMeta && typeof cachedMeta === 'object') DIGITAL_META = cachedMeta;
-} catch (e) { /* corrupted cache — defaults take over */ }
-function digitalMeta(game) {
-  if (DIGITAL_META && DIGITAL_META[game]) return DIGITAL_META[game];
-  return DEFAULT_DIGITAL_META[game] || null;
-}
-function digitalMetaIds() {
-  if (DIGITAL_META) return Object.keys(DIGITAL_META);
-  return Object.keys(DEFAULT_DIGITAL_META);
-}
-function productPlatforms(game) {
-  const m = digitalMeta(game);
-  return (m && Array.isArray(m.platforms)) ? m.platforms : [];
-}
-function productNeedsKey(game) {
-  const m = digitalMeta(game);
-  return !!(m && m.needsKey);
-}
-function isPlatformGame(g) { return productPlatforms(g).length > 0; }
-function gameNeedsPlatformStep(g) { return isPlatformGame(g); }
-function gameNeedsPickerStep(g) { return gameNeedsServerStep(g) || gameNeedsPlatformStep(g); }
-// Info for the order wizard; falls back to meta for products added in Admin.
-function digitalInfoFor(game) {
-  if (DIGITAL_INFO[game]) return DIGITAL_INFO[game];
-  const m = digitalMeta(game);
-  const field = (m && m.field) || 'email';
-  const name = (m && m.name) || game;
-  return { name, field, fieldLabel: field === 'telegram' ? 'Telegram Username' : 'Email',
-    placeholder: field === 'telegram' ? 'ဥပမာ @username' : 'ဥပမာ name@gmail.com',
-    inputmode: field === 'telegram' ? 'text' : 'email', maxLength: field === 'telegram' ? 33 : 60,
-    packLabel: name + ' Pack ရွေးရန်' };
-}
-function digitalCardLogoHtml(m) {
-  const shield = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>';
-  if (m && m.logo) {
-    return '<img src="' + escapeHtml(m.logo) + '" alt="" loading="lazy" onerror="this.onerror=null;this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';">' + shield.replace('<svg ', '<svg style="display:none;" ');
-  }
-  return shield;
-}
-// Rebuild the Digital product cards from catalog meta (Admin-added brands
-// appear automatically). No meta yet -> keep the static cards in the HTML.
-function renderDigitalGridFromMeta() {
-  if (typeof digitalGrid === 'undefined' || !digitalGrid || !DIGITAL_META) return;
-  const ids = Object.keys(DIGITAL_META).filter(id => DIGITAL_META[id] && DIGITAL_META[id].active !== false);
-  if (!ids.length) return;
-  digitalGrid.innerHTML = ids.map(id => {
-    const m = DIGITAL_META[id];
-    const sub = escapeHtml(m.name || id) + ((m.platforms && m.platforms.length) ? ' • ' + m.platforms.map(escapeHtml).join(' / ') : '');
-    return '<div class="server-card" data-game="' + escapeHtml(id) + '" data-dcat="' + escapeHtml(m.cat || 'vpn') + '">' +
-      '<div class="server-icon"><span class="digital-icon">' + digitalCardLogoHtml(m) + '</span></div>' +
-      '<div class="server-name">' + escapeHtml(m.name || id) + '</div>' +
-      '<div class="server-sub">' + sub + '</div></div>';
-  }).join('');
-  bindDigitalCards();
-  if (typeof filterDigitalCats === 'function') filterDigitalCats(currentDigitalCat);
-}
 // Flat list like PACKS, but each group also carries which Sever (country)
 // it belongs to — e.g. {server:"Malay/ Singapore", group:"2X Diamond", items:[...]}.
 // Populated from the "Ban Sever" sheet tab. BAN_SERVERS is the ordered list
@@ -4211,27 +3683,6 @@ function renderBanServerGrid() {
   `).join('');
   wireServerCards();
 }
-// Builds the PC / Mobile picker cards for VPN brands from the product's
-// platforms (Admin-editable), same card style as the server picker.
-function platformIcon(p) {
-  if (p === 'PC') return '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="var(--accent-cyan)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>';
-  if (p === 'Mobile') return '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="var(--accent-cyan)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg>';
-  return '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="var(--accent-cyan)" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><line x1="2.5" y1="12" x2="21.5" y2="12"/></svg>';
-}
-function renderPlatformGrid(platforms) {
-  if (!platforms || !platforms.length) {
-    serverGrid.innerHTML = '<div class="pack-empty-msg">Platform မရှိသေးပါ</div>';
-    return;
-  }
-  serverGrid.innerHTML = platforms.map(p => `
-    <div class="server-card" data-server="${escapeHtml(p)}">
-      <div class="server-icon">${platformIcon(p)}</div>
-      <div class="server-name">${escapeHtml(p)}</div>
-      <div class="server-sub">${p === 'PC' ? 'Windows / Mac' : p === 'Mobile' ? 'Android / iOS' : 'VPN'}</div>
-    </div>
-  `).join('');
-  wireServerCards();
-}
 const afterServerSection = document.getElementById('afterServerSection');
 const serverSectionLabel = document.getElementById('serverSectionLabel');
 const restOfForm = document.getElementById('restOfForm');
@@ -4271,13 +3722,13 @@ let currentCategory = 'all';
 // MLBB (Normal/2X/Weekly Pass/Twilight Pass/Bundle groups) does.
 function buildCategoryTabs() {
   if (!categoryTabsEl) return;
-  if (!currentGame || (gameNeedsPickerStep(currentGame) && !currentServer)) {
+  if (!currentGame || (gameNeedsServerStep(currentGame) && !currentServer)) {
     categoryTabsEl.style.display = 'none';
     categoryTabsEl.innerHTML = '';
     return;
   }
   const visiblePacks = activePacks().filter(grp =>
-    !gameNeedsPickerStep(currentGame) || groupMatchesServer(currentGame, grp)
+    !gameNeedsServerStep(currentGame) || groupMatchesServer(currentGame, grp)
   );
   const present = new Set(visiblePacks.map(grp => classifyCategory(grp.group)));
   if (present.size <= 1) {
@@ -4312,9 +3763,6 @@ function gameNeedsServerStep(g) {
 function groupMatchesServer(game, grp) {
   if (game === 'mlbb') return classifyGroup(grp.group) === currentServer;
   if (game === 'mlbbban') return grp.server === currentServer;
-  // VPN brands: a group belongs to the picked Platform; groups with no
-  // .server at all show for every Platform (old catalog entries).
-  if (isPlatformGame(game)) return !grp.server || grp.server === currentServer;
   return true;
 }
 
@@ -4323,15 +3771,6 @@ function activePacks() {
   if (currentGame === 'pubg') return PACKS_PUBG;
   if (currentGame === 'mlbbban') return PACKS_BAN;
   if (currentGame === 'magicchess') return PACKS_MAGICCHESS;
-  if (currentGame === 'telegram') return digitalCatalogPacks('telegram', PACKS_TELEGRAM);
-  if (currentGame === 'gemini') return digitalCatalogPacks('gemini', PACKS_GEMINI);
-  if (currentGame === 'chatgpt') return digitalCatalogPacks('chatgpt', PACKS_CHATGPT);
-  if (currentGame === 'claude') return digitalCatalogPacks('claude', PACKS_CLAUDE);
-  if (currentGame === 'canva') return digitalCatalogPacks('canva', PACKS_CANVA);
-  if (currentGame === 'express') return digitalCatalogPacks('express', PACKS_EXPRESS);
-  if (currentGame === 'nord') return digitalCatalogPacks('nord', PACKS_NORD);
-  // Products added in Admin have no baked-in fallback — catalog only.
-  if (isDigitalGame(currentGame)) return digitalCatalogPacks(currentGame, []);
   return PACKS;
 }
 
@@ -4341,6 +3780,8 @@ function gameDisplayName(g) {
   if (g === 'pubg') return 'PUBG UC';
   if (g === 'mlbbban') return 'MLBB Diamond (Ban Sever)';
   if (g === 'magicchess') return 'Magic Chess: Go Go Diamond';
+  // Old Digital Product names: only so orders placed before it was
+  // removed still read correctly in My Orders / Order Status.
   if (g === 'telegram') return 'Telegram Premium';
   if (g === 'gemini') return 'Google AI Pro (Gemini)';
   if (g === 'chatgpt') return 'ChatGPT Plus';
@@ -4348,8 +3789,6 @@ function gameDisplayName(g) {
   if (g === 'canva') return 'Canva Pro';
   if (g === 'express') return 'ExpressVPN';
   if (g === 'nord') return 'NordVPN';
-  const m = digitalMeta(g);
-  if (m && m.name) return m.name;
   return 'MLBB Diamond';
 }
 
@@ -4394,17 +3833,15 @@ function updatePackLockUI() {
   if (locked && packLockHint) {
     const idZoneOk = idPattern().test(playerIdInput.value.trim())
       && (!gameNeedsServerStep(currentGame) || ZONE_PATTERN.test(zoneIdInput.value.trim()));
-    packLockHint.querySelector('span').textContent = isDigitalGame(currentGame)
-      ? accountFieldLabel() + ' ကို အရင်ဖြည့်ပါ — ပြီးမှ Pack ရွေးလို့ရပါမည်'
-      : idZoneOk
-        ? 'Username စစ်ဆေးနေဆဲ (သို့) Username မတွေ့ပါ — ID/Zone ID ကို ပြန်စစ်ပေးပါ'
-        : 'Player ID (Zone ID) ကို အရင်ဖြည့်ပါ — ပြီးမှ Pack ရွေးလို့ရပါမည်';
+    packLockHint.querySelector('span').textContent = idZoneOk
+      ? 'Username စစ်ဆေးနေဆဲ (သို့) Username မတွေ့ပါ — ID/Zone ID ကို ပြန်စစ်ပေးပါ'
+      : 'Player ID (Zone ID) ကို အရင်ဖြည့်ပါ — ပြီးမှ Pack ရွေးလို့ရပါမည်';
   }
 }
 
 function buildPackDropdown() {
   if (!currentGame) return;
-  if (gameNeedsPickerStep(currentGame) && !currentServer) return; // wait for server/platform pick too
+  if (gameNeedsServerStep(currentGame) && !currentServer) return; // wait for server pick too
   updatePackLockUI();
   packGrid.innerHTML = '';
   buildCategoryTabs();
@@ -4416,9 +3853,8 @@ function buildPackDropdown() {
   }
 
   let found = false;
-  let anyStock = false;
   packs.forEach((grp, gi) => {
-    if (gameNeedsPickerStep(currentGame) && !groupMatchesServer(currentGame, grp)) return;
+    if (gameNeedsServerStep(currentGame) && !groupMatchesServer(currentGame, grp)) return;
     if (currentCategory !== 'all' && classifyCategory(grp.group) !== currentCategory) return;
     found = true;
 
@@ -4432,22 +3868,13 @@ function buildPackDropdown() {
 
     grp.items.forEach((item, ii) => {
       const card = document.createElement('div');
-      const outOfStock = item.active === false;
-      const inStock = !outOfStock && isDigitalGame(currentGame) && productNeedsKey(currentGame) && stockCount(currentGame, grp.server, item.label) > 0;
-      if (inStock) anyStock = true;
-      card.className = 'pack-card' + (outOfStock ? ' out-of-stock' : '');
+      card.className = 'pack-card';
       card.dataset.value = `${gi}-${ii}`;
       card.innerHTML = `
         <div class="pc-label">${item.label}</div>
         <div class="pc-price">${item.price.toLocaleString()} Ks</div>
-        ${inStock ? '<div class="pc-instant">⚡ ချက်ချင်းရမယ်</div>' : ''}
-        ${outOfStock ? '<div class="pc-oos">ပစ္စည်းပြတ်နေပါတယ်</div>' : ''}
       `;
       card.addEventListener('click', () => {
-        if (outOfStock) {
-          showToast('ဒီ Pack က ခဏ ပစ္စည်းပြတ်နေပါတယ်', 'error');
-          return;
-        }
         if (!isPlayerInfoValid()) {
           showToast("ပထမဆုံး " + accountFieldLabel() + " ကို ဖြည့်ပါ", "error");
           playerIdInput.focus();
@@ -4460,17 +3887,6 @@ function buildPackDropdown() {
     });
     packGrid.appendChild(row);
   });
-
-  // Buy-on-demand: keys are bought only after the customer orders, so tell
-  // them up front how long the key takes (30 min – 1 hour).
-  if (found && isDigitalGame(currentGame) && productNeedsKey(currentGame)) {
-    const note = document.createElement('div');
-    note.className = 'key-delivery-note';
-    note.innerHTML = anyStock
-      ? '⚡ <b>ချက်ချင်းရမယ်</b> တံဆိပ်ပါတဲ့ Pack တွေက Stock ရှိလို့ Key ကို ချက်ချင်း ရပါမယ် — တံဆိပ်မပါတဲ့ Pack ဆိုရင် Key ကို Order တင်ပြီးမှ ဝယ်ပေးတာမို့ <b>မိနစ် ၃၀ မှ ၁ နာရီအတွင်း</b> ရရှိပါမည်။'
-      : '⏱️ Key ကို Order တင်ပြီးမှ ဝယ်ပေးတာမို့ <b>မိနစ် ၃၀ မှ ၁ နာရီအတွင်း</b> ရရှိပါမည်။';
-    packGrid.appendChild(note);
-  }
 
   if (!found) {
     packGrid.innerHTML = '<div class="pack-empty-msg">Pack မရှိသေးပါ</div>';
@@ -4497,18 +3913,13 @@ function selectGame(game, cardEl) {
   currentGame = game;
   currentServer = null;
   gameGrid.querySelectorAll('.server-card').forEach(c => c.classList.remove('selected', 'pop'));
-  digitalGrid.querySelectorAll('.server-card').forEach(c => c.classList.remove('selected', 'pop'));
   cardEl.classList.add('selected');
-  // Back to the game wording by default; the digital branch below overrides it.
   playerIdLabel.textContent = 'Player ID';
   playerIdInput.setAttribute('inputmode', 'numeric');
-  setAccountLabel(false);
   void cardEl.offsetWidth;
   cardEl.classList.add('pop');
   serverGrid.querySelectorAll('.server-card').forEach(c => c.classList.remove('selected'));
   resetDownstreamSelections();
-  // The picker label says "Server" for MLBB and "Platform" for VPN brands;
-  // reset it here, the platform branch below overrides it.
   if (typeof serverSectionLabel !== 'undefined' && serverSectionLabel) serverSectionLabel.textContent = 'Server ရွေးရန်';
 
   // Move from the game-selection screen to the dedicated pack-selection
@@ -4605,56 +4016,6 @@ function selectGame(game, cardEl) {
       afterServerSection.classList.add('shown');
       afterServerSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
-  } else if (isDigitalGame(game)) {
-    const info = digitalInfoFor(game);
-    packSectionLabel.textContent = info.packLabel;
-    zoneIdField.style.display = 'none';
-    zoneIdInput.required = false;
-    zoneIdInput.value = '';
-    // Digital orders need a username/email, not a numeric Player ID.
-    playerIdLabel.textContent = info.fieldLabel;
-    playerIdInput.setAttribute('inputmode', info.inputmode);
-    playerIdInput.pattern = info.field === 'telegram' ? '@?[A-Za-z0-9_]{5,32}' : '.+@.+\\..+';
-    playerIdInput.maxLength = info.maxLength;
-    playerIdInput.placeholder = info.placeholder;
-    playerIdInput.classList.remove('invalid');
-    playerIdError.classList.remove('shown');
-    // Restore the last digital account typed on this device; clear a stale
-    // numeric game ID so it cannot block the pack grid.
-    try {
-      const savedDigital = localStorage.getItem('kds_digitalAccount') || '';
-      if (savedDigital && (info.field === 'telegram' ? /^@?[A-Za-z0-9_]{5,32}$/.test(savedDigital) : EMAIL_PATTERN.test(savedDigital))) playerIdInput.value = savedDigital;
-      else if (playerIdInput.value && !idPattern().test(playerIdInput.value)) playerIdInput.value = '';
-    } catch (e) { if (playerIdInput.value && !idPattern().test(playerIdInput.value)) playerIdInput.value = ''; }
-    verifiedUsername = null;
-    usernameCheckEl.classList.remove('shown');
-    // The MLBB "where to find Player ID" help does not apply here.
-    if (idHelpBtnEl) idHelpBtnEl.style.display = 'none';
-    if (idHelpBoxEl) idHelpBoxEl.classList.remove('shown');
-    setAccountLabel(true);
-    restrictedServerNotice.style.display = 'none';
-    // VPN brands need a Platform step (PC / Mobile) before packs — the same
-    // picker flow MLBB uses for servers, but WITHOUT Zone ID or username
-    // verification (platform games are not server-step games).
-    if (gameNeedsPlatformStep(game)) {
-      if (serverSectionLabel) serverSectionLabel.textContent = 'Platform ရွေးရန်';
-      renderPlatformGrid(productPlatforms(game));
-      serverSection.style.display = 'block';
-      requestAnimationFrame(() => {
-        serverSection.classList.add('shown');
-        serverSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-    } else {
-      serverSection.classList.remove('shown');
-      serverSection.style.display = 'none';
-      // Digital products have no server step — go straight to the pack grid
-      buildPackDropdown();
-      afterServerSection.style.display = 'block';
-      requestAnimationFrame(() => {
-        afterServerSection.classList.add('shown');
-        afterServerSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-    }
   } else {
     packSectionLabel.textContent = 'Token Pack ရွေးရန်';
     zoneIdField.style.display = 'none';
@@ -4681,66 +4042,8 @@ gameGrid.querySelectorAll('.server-card').forEach(card => {
   card.addEventListener('click', () => selectGame(card.dataset.game, card));
 });
 
-/* ---------- Digital Product tab (new) ----------
-   Top tab above the game grid: Game Top-up <-> Digital Product.
-   Inside Digital Product, category pills filter the product cards
-   (Telegram / AI / Design / VPN). A product card reuses the exact same
-   wizard as a game (selectGame -> packs -> payment -> receipt), only the
-   account field changes (Telegram @username, Gmail/Email for the rest). */
-function isDigitalGame(g) { return DIGITAL_GAMES.indexOf(g) !== -1 || !!(typeof DIGITAL_META !== 'undefined' && DIGITAL_META && DIGITAL_META[g]); }
-function accountFieldLabel() {
-  if (currentGame && DIGITAL_INFO[currentGame]) return DIGITAL_INFO[currentGame].fieldLabel;
-  if (currentGame) { const m = digitalMeta(currentGame); if (m) return m.field === 'telegram' ? 'Telegram Username' : 'Email'; }
-  return 'Player ID';
-}
-const digitalGrid = document.getElementById('digitalGrid');
-const shopModeTabs = document.getElementById('shopModeTabs');
-const digitalCats = document.getElementById('digitalCats');
-const gameSelectLabel = document.getElementById('gameSelectLabel');
 const playerIdLabel = document.getElementById('playerIdLabel');
-const accountSectionLabel = document.getElementById('accountSectionLabel');
-const idHelpBtnEl = document.getElementById('idHelpBtn');
-const idHelpBoxEl = document.getElementById('idHelpBox');
-let currentShopMode = 'game';
-let currentDigitalCat = 'all';
-function setAccountLabel(isDigital) {
-  if (!accountSectionLabel) return;
-  const node = Array.prototype.slice.call(accountSectionLabel.childNodes).find(function (n) { return n.nodeType === 3 && n.textContent.trim(); });
-  if (node) node.textContent = isDigital ? ' အကောင့် အချက်အလက်' : ' ကစားသမား အချက်အလက်';
-  if (idHelpBtnEl) idHelpBtnEl.style.display = isDigital ? 'none' : '';
-}
-function setShopMode(mode) {
-  currentShopMode = mode;
-  document.querySelectorAll('.shop-mode-tab').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === mode); });
-  const digital = mode === 'digital';
-  if (gameSelectLabel) gameSelectLabel.innerHTML = '<span class="num">1</span> ' + (digital ? 'Digital Product ရွေးရန်' : 'ဂိမ်း ရွေးရန်');
-  if (digitalCats) digitalCats.classList.toggle('shown', digital);
-  if (gameGrid) gameGrid.style.display = digital ? 'none' : '';
-  if (digitalGrid) digitalGrid.style.display = digital ? '' : 'none';
-}
-function filterDigitalCats(cat) {
-  currentDigitalCat = cat;
-  document.querySelectorAll('.digital-cat').forEach(function (b) { b.classList.toggle('active', b.dataset.dcat === cat); });
-  if (!digitalGrid) return;
-  digitalGrid.querySelectorAll('.server-card').forEach(function (c) {
-    c.style.display = (cat === 'all' || c.dataset.dcat === cat) ? '' : 'none';
-  });
-}
-document.querySelectorAll('.shop-mode-tab').forEach(function (btn) {
-  btn.addEventListener('click', function () { if (currentShopMode !== btn.dataset.mode) setShopMode(btn.dataset.mode); });
-});
-document.querySelectorAll('.digital-cat').forEach(function (btn) {
-  btn.addEventListener('click', function () { filterDigitalCats(btn.dataset.dcat); });
-});
-// Click binding for the Digital product cards — a function (not a one-off
-// loop) so the grid can be rebuilt from catalog meta and re-bound.
-function bindDigitalCards() {
-  digitalGrid.querySelectorAll('.server-card').forEach(function (card) {
-    card.addEventListener('click', function () { selectGame(card.dataset.game, card); });
-  });
-}
-bindDigitalCards();
-renderDigitalGridFromMeta();
+function accountFieldLabel() { return 'Player ID'; }
 
 /* ---------- 3-page app shell: Home / Orders / Support ---------- */
 const appPages = {
@@ -5401,20 +4704,6 @@ document.querySelectorAll('.pay-chip').forEach(chip => {
     document.querySelectorAll('.pay-chip').forEach(c => c.classList.remove('active'));
     chip.classList.add('active');
     selectedMethod = chip.dataset.method;
-    if (selectedMethod === 'wallet' && !isLoggedInUser()) {
-      openLoginPortal();
-      showToast('Wallet နဲ့ ဝယ်ဖို့ အရင် Login ဝင်ပေးပါ', 'error');
-      document.querySelectorAll('.pay-chip').forEach(c => c.classList.remove('active'));
-      document.querySelector('.pay-chip[data-method="KBZPay"]').classList.add('active');
-      selectedMethod = 'KBZPay';
-    }
-    // Wallet payment needs no transfer numbers and no receipt screenshot.
-    const rest = document.getElementById('restOfForm');
-    if (rest) rest.classList.toggle('wallet-pay', selectedMethod === 'wallet');
-    const sc = document.getElementById('screenshot');
-    if (sc) sc.required = selectedMethod !== 'wallet';
-    const wh = document.getElementById('walletPayHint');
-    if (wh) { wh.style.display = selectedMethod === 'wallet' ? 'block' : 'none'; if (selectedMethod === 'wallet') computeWalletBalance(); }
   });
 });
 
@@ -5551,15 +4840,11 @@ const ID_PATTERN_PUBG = /^[0-9]{6,12}$/;
 function idPattern() {
   if (currentGame === 'hok') return ID_PATTERN_HOK;
   if (currentGame === 'pubg') return ID_PATTERN_PUBG;
-  if (currentGame === 'telegram') return /^@?[A-Za-z0-9_]{5,32}$/;
-  if (isDigitalGame(currentGame)) return EMAIL_PATTERN;
   return ID_PATTERN_MLBB;
 }
 function idErrorMessage() {
   if (currentGame === 'hok') return "Player ID မှားနေပါသည် — ဂဏန်း ၆-၂၀ လုံးသာ ရှိရပါမည်";
   if (currentGame === 'pubg') return "Player ID မှားနေပါသည် — ဂဏန်း ၆-၁၂ လုံးသာ ရှိရပါမည်";
-  if (currentGame === 'telegram') return "Telegram Username မှားနေပါသည် — @ နဲ့စပြီး စာလုံး ၅-၃၂ လုံး ရှိရပါမည်";
-  if (isDigitalGame(currentGame)) return "Email မှားနေပါသည် — ဥပမာ name@gmail.com";
   return "Player ID မှားနေပါသည် — ဂဏန်း ၆-၁၂ လုံးသာ ရှိရပါမည်";
 }
 const ZONE_PATTERN = /^[0-9]{3,5}$/;
@@ -5612,8 +4897,7 @@ try {
 function rememberIds() {
   try {
     if (!playerIdInput.value.trim()) return;
-    if (isDigitalGame(currentGame)) localStorage.setItem('kds_digitalAccount', playerIdInput.value.trim());
-    else localStorage.setItem('kds_playerId', playerIdInput.value.trim());
+    localStorage.setItem('kds_playerId', playerIdInput.value.trim());
     if (zoneIdInput.value.trim()) localStorage.setItem('kds_zoneId', zoneIdInput.value.trim());
   } catch (e) { /* ignore */ }
 }
@@ -5900,12 +5184,12 @@ form.addEventListener('submit', (e) => {
   const zoneId = gameNeedsServerStep(currentGame) ? zoneIdInput.value.trim() : '';
   const file = compressedFile || screenshotInput.files[0];
 
-  if (!currentGame) { showToast("ဂိမ်း / Digital Product ရွေးချယ်ပေးပါ", "error"); return; }
+  if (!currentGame) { showToast("ဂိမ်း ရွေးချယ်ပေးပါ", "error"); return; }
   if (!idPattern().test(playerId)) { showToast(idErrorMessage(), "error"); return; }
   if (gameNeedsServerStep(currentGame) && !ZONE_PATTERN.test(zoneId)) { showToast("Zone ID မှားနေပါသည် — ဂဏန်း ၃-၅ လုံးသာ ထည့်ပါ", "error"); return; }
   if (gameNeedsServerStep(currentGame) && !verifiedUsername && !usernameLookupFailed) { showToast("Username မစစ်ရသေးပါ — ID/Zone ID ကို ပြန်ရိုက်ပြီး Username ရလာအောင် စောင့်ပေးပါ", "error"); return; }
   if (!selectedPackValue) { showToast("Pack ရွေးချယ်ပေးပါ", "error"); return; }
-  if (!file && selectedMethod !== 'wallet') { showToast("ငွေလွှဲပြေစာ Screenshot တင်ပေးပါ", "error"); return; }
+  if (!file) { showToast("ငွေလွှဲပြေစာ Screenshot တင်ပေးပါ", "error"); return; }
 
   const now = Date.now();
   if (now - lastOrderAt < COOLDOWN_MS) {
@@ -5919,38 +5203,6 @@ form.addEventListener('submit', (e) => {
   openConfirmModal();
 });
 
-// Wallet orders have no receipt screenshot, so the Telegram proxy
-// (which requires a photo - it answers photo_missing without one)
-// rejects the notice and Telegram never gets it. Render the order
-// summary as a simple receipt image and send that as the photo instead.
-function makeWalletReceiptImage(captionText) {
-  return new Promise((resolve) => {
-    try {
-      const stripEmoji = (s) => [...s].filter((ch) => {
-        const cp = ch.codePointAt(0);
-        return !((cp >= 0x1F000 && cp <= 0x1FAFF) || (cp >= 0x2600 && cp <= 0x27BF) || (cp >= 0x2B00 && cp <= 0x2BFF) || cp === 0xFE0F);
-      }).join('').replace(/  +/g, ' ').trim();
-      const lines = captionText.split('\n').map(stripEmoji).filter(Boolean);
-      const W = 760, pad = 36, titleH = 92, lineH = 46;
-      const H = titleH + lines.length * lineH + pad;
-      const cv = document.createElement('canvas');
-      cv.width = W; cv.height = H;
-      const ctx = cv.getContext('2d');
-      ctx.fillStyle = '#0B0B0F'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#E50914'; ctx.fillRect(0, 0, W, 8);
-      ctx.fillStyle = '#FFD700'; ctx.font = 'bold 34px sans-serif';
-      ctx.fillText('Wallet Order', pad, 64);
-      ctx.fillStyle = '#FFFFFF';
-      lines.forEach((ln, idx) => {
-        let size = 26;
-        ctx.font = size + 'px sans-serif';
-        while (ctx.measureText(ln).width > W - pad * 2 && size > 18) { size -= 2; ctx.font = size + 'px sans-serif'; }
-        ctx.fillText(ln, pad, titleH + pad + idx * lineH);
-      });
-      cv.toBlob((b) => resolve(b), 'image/png');
-    } catch (e) { resolve(null); }
-  });
-}
 
 /* ---------- Step 2: actual submission, triggered from the modal ---------- */
 function sendToTelegramWithProgress(fd) {
@@ -5979,15 +5231,6 @@ finalConfirmBtn.addEventListener('click', async () => {
   const { playerId, zoneId, file, item } = pendingOrder;
   const qty = modalQty;
   const totalPrice = item.price * qty;
-  // Wallet payment: the balance check happens here, before anything is
-  // written, so a wallet order can never overspend the balance.
-  if (selectedMethod === 'wallet') {
-    computeWalletBalance();
-    if (walletBalance < totalPrice) {
-      showToast('Wallet Balance မလုံလောက်ပါ — ' + walletBalance.toLocaleString() + ' Ks ပဲ ရှိပါတယ်။ Wallet မှာ ငွေဖြည့်ပါ', 'error');
-      return;
-    }
-  }
   // High-entropy ID: doubles as the Firestore doc ID so customers can look
   // up their own order later (see track.html) without exposing everyone
   // else's orders — knowing this exact string is required to read it.
@@ -6007,8 +5250,8 @@ finalConfirmBtn.addEventListener('click', async () => {
         orderId,
         ownerUid: currentUid || null,
         game: currentGame,
-        productType: isDigitalGame(currentGame) ? 'digital' : 'game',
-        server: gameNeedsPickerStep(currentGame) ? currentServer : null,
+        productType: 'game',
+        server: gameNeedsServerStep(currentGame) ? currentServer : null,
         playerId,
         zoneId: gameNeedsServerStep(currentGame) ? zoneId : null,
         username: verifiedUsername || null,
@@ -6030,34 +5273,22 @@ finalConfirmBtn.addEventListener('click', async () => {
 
     const serverDisplayName = gameNeedsServerStep(currentGame)
       ? (currentGame === 'mlbbban' ? currentServer : (currentServer === 'mm' ? 'Myanmar Server' : 'Global Server'))
-      : gameNeedsPlatformStep(currentGame) ? (currentServer || gameDisplayName(currentGame))
       : gameDisplayName(currentGame);
 
     const caption =
       `🆕 Order အသစ် #${orderId}\n` +
       `🎮 ${gameDisplayName(currentGame)}\n` +
-      `🖥️ ${isPlatformGame(currentGame) ? 'Platform' : 'Sever'}: ${serverDisplayName}\n` +
+      `🖥️ Sever: ${serverDisplayName}\n` +
       `👤 ${accountFieldLabel()}: ${playerId}${verifiedUsername ? ' (' + verifiedUsername + ')' : ''}\n` +
       (gameNeedsServerStep(currentGame) ? `🌍 Zone ID: ${zoneId}\n` : '') +
       `💎 Pack: ${item.label} x${qty}\n` +
       `💰 စုစုပေါင်း: ${totalPrice.toLocaleString()} Ks\n` +
-      `💳 ငွေလွှဲနည်း: ${selectedMethod === 'wallet' ? '👛 Wallet Balance' : selectedMethod}\n` +
-      (isDigitalGame(currentGame) && productNeedsKey(currentGame) ? `⏱️ Key: ${stockCount(currentGame, currentServer, item.label) > 0 ? '⚡ Stock ရှိ — Key ချက်ချင်း' : 'မိနစ် ၃၀–၁ နာရီ (ဝယ်ပေးရန်)'}\n` : '') +
+      `💳 ငွေလွှဲနည်း: ${selectedMethod}\n` +
       `🕒 ${new Date().toLocaleString('en-GB', { timeZone: 'Asia/Yangon' })}`;
 
     const fd = new FormData();
     fd.append("caption", caption);
-    if (file) {
-      fd.append("photo", file);
-    } else {
-      // Wallet order: no receipt screenshot. Render the order summary as
-      // a receipt image and send that as the photo, otherwise the proxy
-      // rejects the notice with photo_missing.
-      try {
-        const receiptBlob = await makeWalletReceiptImage(caption);
-        if (receiptBlob) fd.append("photo", receiptBlob, "wallet-order.png");
-      } catch (e) { console.error("receipt image failed:", e); }
-    }
+    if (file) fd.append("photo", file);
 
     try {
       const tgJson = await sendToTelegramWithProgress(fd);
@@ -6070,17 +5301,15 @@ finalConfirmBtn.addEventListener('click', async () => {
     // Save to My Orders history (localStorage) so the customer keeps the
     // order code even after closing the tab. Firestore already has the
     // same order; the history list merges the two by orderId.
-    saveMyOrder({ orderId, game: currentGame, gameName: gameDisplayName(currentGame), playerId, zoneId, server: gameNeedsPickerStep(currentGame) ? currentServer : null, ownerUid: currentUid || null, packLabel: item.label, quantity: qty, totalPrice, paymentMethod: selectedMethod, status: 'pending', createdAtMs: Date.now(), source: 'local' });
+    saveMyOrder({ orderId, game: currentGame, gameName: gameDisplayName(currentGame), playerId, zoneId, server: gameNeedsServerStep(currentGame) ? currentServer : null, ownerUid: currentUid || null, packLabel: item.label, quantity: qty, totalPrice, paymentMethod: selectedMethod, status: 'pending', createdAtMs: Date.now(), source: 'local' });
     closeModal();
     document.getElementById('orderIdDisplay').textContent = "#" + orderId;
     document.getElementById('orderSummary').innerHTML = `
-      <div class="os-row"><span class="os-k">${isPlatformGame(currentGame) ? 'Platform' : 'Server'}</span><span class="os-v">${escapeHtml(serverDisplayName)}</span></div>
+      <div class="os-row"><span class="os-k">Server</span><span class="os-v">${escapeHtml(serverDisplayName)}</span></div>
       <div class="os-row"><span class="os-k">Pack</span><span class="os-v">${escapeHtml(item.label)} x${qty}</span></div>
       <div class="os-row"><span class="os-k">စုစုပေါင်း</span><span class="os-v">${totalPrice.toLocaleString()} Ks</span></div>
       <div class="os-row"><span class="os-k">${escapeHtml(accountFieldLabel())}</span><span class="os-v">${escapeHtml(playerId)}${verifiedUsername ? ' (' + escapeHtml(verifiedUsername) + ')' : ''}</span></div>
       ${gameNeedsServerStep(currentGame) ? `<div class="os-row"><span class="os-k">Zone ID</span><span class="os-v">${escapeHtml(zoneId)}</span></div>` : ''}
-      ${selectedMethod === 'wallet' ? `<div class="os-row"><span class="os-k">ငွေပေးချေမှု</span><span class="os-v">👛 Wallet Balance</span></div>` : ''}
-      ${isDigitalGame(currentGame) && productNeedsKey(currentGame) ? `<div class="os-row"><span class="os-k">⏱️ Key</span><span class="os-v">${stockCount(currentGame, currentServer, item.label) > 0 ? '⚡ Stock ရှိပါတယ် — Key ကို ချက်ချင်း ပို့ပေးပါမယ်' : 'မိနစ် ၃၀ မှ ၁ နာရီအတွင်း ရရှိပါမည်'}</span></div>` : ''}
     `;
     form.style.display = 'none';
     document.getElementById('successPanel').style.display = 'block';
@@ -6142,12 +5371,8 @@ document.getElementById('newOrderBtn').addEventListener('click', () => {
   document.querySelectorAll('.pay-chip').forEach(c => c.classList.remove('active'));
   document.querySelector('.pay-chip[data-method="KBZPay"]').classList.add('active');
   selectedMethod = "KBZPay";
-  const rest = document.getElementById('restOfForm');
-  if (rest) rest.classList.remove('wallet-pay');
   const sc = document.getElementById('screenshot');
   if (sc) sc.required = true;
-  const wh = document.getElementById('walletPayHint');
-  if (wh) wh.style.display = 'none';
 });
 
 /* ---------- Ambient floating diamonds ---------- */
