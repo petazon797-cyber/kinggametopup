@@ -3871,6 +3871,7 @@ function buildPackDropdown() {
       card.className = 'pack-card';
       card.dataset.value = `${gi}-${ii}`;
       card.innerHTML = `
+        ${packIconHtml(item.icon, currentGame, grp.group, item.label)}
         <div class="pc-label">${item.label}</div>
         <div class="pc-price">${item.price.toLocaleString()} Ks</div>
       `;
