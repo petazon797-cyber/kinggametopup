@@ -320,58 +320,15 @@
   .toast.error{border-color:rgba(239,68,68,0.5);color:var(--danger);}
   .toast.success{border-color:rgba(24,169,87,0.5);color:var(--success);}
 
-  /* ---------- Digital panel: profit + catalog editor ---------- */
-  .type-filter-row{display:flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--text-muted);font-size:13px;}
-  .type-filter-row select{padding:8px 12px;border-radius:999px;border:1px solid var(--border-glass);background:var(--panel);color:var(--text-primary);font-family:var(--font-display);font-size:13px;font-weight:600;outline:none;cursor:pointer;}
-  .stat-card.profit .num{color:var(--success);}
-  .stat-card.cost .num{color:#FF9F0A;}
-  .profit-note{font-size:12px;color:var(--text-muted);line-height:1.6;margin:-8px 0 20px;}
-  .profit-table{width:100%;border-collapse:collapse;font-size:13px;}
-  .profit-table th{text-align:left;color:var(--text-muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:8px 6px;border-bottom:1px solid var(--border-glass);}
-  .profit-table td{padding:9px 6px;border-bottom:1px solid var(--border-glass);font-family:var(--font-display);font-weight:600;}
-  .profit-table td.num, .profit-table th.num{text-align:right;}
-  .profit-table tr:last-child td{border-bottom:none;}
-  .cat-product{margin-bottom:18px;}
-  .cat-product h3{font-family:var(--font-display);font-size:15px;font-weight:700;}
-  .cat-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;}
-  .cat-group{margin-bottom:14px;}
-  .cat-group-top{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;}
-  .cat-group-top .cat-group-name{flex:1;margin-bottom:0;}
-  .cat-group-server{padding:9px 10px;border-radius:12px;background:var(--input-bg);border:1px solid var(--border-glass);color:var(--text-primary);font-family:var(--font-body);font-size:13px;outline:none;max-width:170px;}
-  .cat-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px;padding:10px;border:1px solid var(--border-glass);border-radius:12px;background:var(--panel);}
-  .cat-meta label{font-size:11.5px;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;font-weight:700;}
-  .cat-meta input[type=text], .cat-meta select{padding:8px 10px;border-radius:10px;background:var(--input-bg);border:1px solid var(--border-glass);color:var(--text-primary);font-family:var(--font-body);font-size:13px;outline:none;min-width:0;}
-  .cat-meta input:focus, .cat-meta select:focus{border-color:var(--accent-cyan);}
   .cat-meta-key{flex-direction:row !important;align-items:center;gap:6px !important;color:var(--text-primary) !important;}
   .cat-meta-key input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent-blue);cursor:pointer;}
   .key-form{display:grid;gap:8px;}
-  .key-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 10px;border:1px solid var(--border-glass);border-radius:10px;margin-bottom:6px;font-size:12.5px;}
-  .key-row code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;}
-  .key-row.used{opacity:.65;}
-  .key-row .cat-del{margin-left:auto;}
   .manual-key-input{padding:9px 10px;border-radius:12px;background:var(--input-bg);border:1px solid var(--border-glass);color:var(--text-primary);font-family:var(--font-body);font-size:13px;outline:none;}
   .cat-group-name{width:100%;padding:9px 10px;border-radius:12px;background:var(--input-bg);border:1px solid var(--border-glass);color:var(--text-primary);font-family:var(--font-display);font-size:13.5px;font-weight:700;margin-bottom:8px;outline:none;}
   .cat-group-name:focus{border-color:var(--accent-cyan);}
-  .cat-row{display:grid;grid-template-columns:1.2fr 1fr 1fr auto auto auto;gap:8px;align-items:center;margin-bottom:8px;}
-  .cat-row input[type=text], .cat-row input[type=number]{width:100%;padding:9px 10px;border-radius:12px;background:var(--input-bg);border:1px solid var(--border-glass);color:var(--text-primary);font-family:var(--font-body);font-size:13.5px;outline:none;min-width:0;}
-  .cat-row input:focus{border-color:var(--accent-cyan);}
-  .cat-row .cat-profit{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--success);white-space:nowrap;min-width:86px;text-align:right;}
-  .cat-row .cat-profit.none{color:var(--text-muted);font-weight:500;}
-  .cat-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent-blue);cursor:pointer;}
-  .cat-row.cat-head-row span{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px;font-weight:700;}
-  .cat-del{background:transparent;border:1px solid var(--danger);color:var(--danger);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font-body);}
   .mini-btn{background:var(--panel);border:1px solid var(--border-glass);color:var(--text-primary);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font-body);}
-  .save-row{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap;}
-  .save-row .save-status{font-size:13px;color:var(--text-muted);}
-  @media (max-width:800px){
-    .cat-row{grid-template-columns:1fr 1fr 1fr;}
-    .cat-row.cat-head-row{display:none;}
-  }
-  /* Mobile: catalog header buttons small + toast mobile-friendly */
+  /* Mobile: toast + tabs/buttons small */
   @media (max-width:480px){
-    .cat-head{flex-wrap:wrap;justify-content:flex-start;row-gap:8px;}
-    .cat-head h3{flex:1 1 100%;}
-    .cat-head .mini-btn{padding:6px 10px;font-size:11.5px;white-space:nowrap;}
     .mini-btn{padding:7px 12px;font-size:12px;white-space:nowrap;}
     .toast{bottom:calc(16px + env(safe-area-inset-bottom, 0px));max-width:calc(100vw - 24px);padding:12px 16px;font-size:13px;line-height:1.5;border-radius:14px;word-break:break-word;}
     .page-tabs{gap:6px;}
@@ -433,9 +390,7 @@
 
     <div class="page-tabs">
       <div class="page-tab active" id="ordersPageTab">📦 Orders</div>
-      <div class="page-tab" id="digitalPageTab">💎 Digital</div>
       <div class="page-tab" id="bannersPageTab">🖼️ Banners</div>
-      <div class="page-tab" id="walletPageTab">👛 Wallet</div>
     </div>
 
     <!-- ============ ORDERS PANEL ============ -->
@@ -463,81 +418,10 @@
         <div class="tab" data-filter="rejected">Rejected</div>
         <div class="tab" data-filter="all">All</div>
       </div>
-      <div class="type-filter-row">
-        <label for="typeFilter">အမျိုးအစား:</label>
-        <select id="typeFilter">
-          <option value="all">အားလုံး (Game + Digital)</option>
-          <option value="game">🎮 Game</option>
-          <option value="digital">💎 Digital</option>
-        </select>
-      </div>
 
       <div id="ordersList"></div>
     </div>
 
-    <!-- ============ DIGITAL PANEL ============ -->
-    <div id="digitalPanel" style="display:none;">
-      <div class="stats">
-        <div class="stat-card"><div class="num" id="statDigRevenue">0</div><div class="lbl">Digital ရောင်းရငွေ (Ks)</div></div>
-        <div class="stat-card cost"><div class="num" id="statDigCost">0</div><div class="lbl">အရင်း (Ks)</div></div>
-        <div class="stat-card profit"><div class="num" id="statDigProfit">0</div><div class="lbl">အမြတ် (Ks)</div></div>
-        <div class="stat-card completed"><div class="num" id="statDigSold">0</div><div class="lbl">ရောင်းပြီး (Orders)</div></div>
-      </div>
-      <p class="profit-note">အမြတ်ကို ရောင်းပြီး (Completed) Digital Order တွေကနေပဲ တွက်ပါတယ် — နောက်ဆုံး Order 300 အထိသာ ကြည့်ပါတယ်။ အရင်းဈေး မထည့်ထားတဲ့ Pack ဆိုရင် အမြတ်ထဲ ထည့်မတွက်ဘဲ "အရင်း မသိ" လို့ ပြပါမယ်။</p>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 18px;">
-        <button type="button" class="mini-btn" id="clearProfitBtn" style="border-color:rgba(220,38,38,.45);color:#DC2626;">🧹 အမြတ်စာရင်း ရှင်းမည်</button>
-        <button type="button" class="mini-btn" id="clearAllTestOrdersBtn" style="border-color:rgba(220,38,38,.45);color:#DC2626;">🧹 Test Order အားလုံး ရှင်းမည်</button>
-        <span style="font-size:12px;color:var(--text-muted);">အမြတ်ရှင်းတာက Completed Digital Order ပဲ ဖျက်တယ် — Test Order အားလုံး ရှင်းတာက Game + Digital၊ အခြေအနေမရွေး ဖျက်တယ်။ ရောင်းဈေး၊ အရင်းဈေးနဲ့ Key Stock က မပျက်ဘူး။</span>
-      </div>
-
-      <div class="card">
-        <div class="section-label">Product တစ်ခုချင်းစီရဲ့ အမြတ်</div>
-        <div id="profitTableWrap"><div class="empty-msg">Loading...</div></div>
-      </div>
-
-      <div class="card">
-        <div class="section-label">Digital Product ဈေးနှုန်း သတ်မှတ်ရန်</div>
-        <p class="hint" style="margin-bottom:14px;">ရောင်းဈေးက ဆိုင်မှာ ချက်ချင်းပြောင်းပါတယ်။ အရင်းဈေးက Admin ပဲမြင်ရပါတယ် — ဝယ်သူ မမြင်ရပါဘူး။ Pack ကို ပိတ်ထားရင် ဆိုင်မှာ <b>“ပစ္စည်းပြတ်နေပါတယ်”</b> လို့ မီးခိုးရောင်နဲ့ ပြပါမယ်။ Key လိုတဲ့ Product (VPN) တွေက Stock ရှိရင် Approve လုပ်တာနဲ့ Key အလိုအလျောက် ပေးပါတယ် — Stock ကုန်နေရင် Order ပြီးရင် Order Card ကနေ Key ထည့်ပေးပါ။ ပြင်ပြီးရင် အောက်က <b>သိမ်းမည်</b> ကို နှိပ်ပါ။</p>
-        <div id="catalogEditor"><div class="empty-msg">Loading...</div></div>
-        <div class="save-row">
-          <button type="button" class="submit-btn" id="saveCatalogBtn" style="width:auto;padding:13px 28px;font-size:15px;">💾 ဈေးနှုန်းများ သိမ်းမည်</button>
-          <span class="save-status" id="catalogSaveStatus"></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Stock + Add Product: shared section, shown only on the Orders and
-         Digital tabs (see showAdminPage). It used to sit outside every
-         panel because of a stray closing div, so it showed on all four tabs. -->
-    <div id="stockProductSection" style="margin-top:16px;">
-      <div class="card">
-        <div class="section-label">🔑 Key Stock — ဖြည့်ရန်</div>
-        <p class="hint" style="margin-bottom:14px;">Key လိုတဲ့ Product (VPN) တွေအတွက် Key/Code တွေ ကြိုဖြည့်ထားပါ — Stock ရှိရင် Order Approve လုပ်တာနဲ့ စနစ်က သူ့အလိုလို အဟောင်းဆုံး Key ကို ပေးပါမယ်။ Stock ကုန်နေရင် အရင်အတိုင်း Order Card ကနေ Manual Key ထည့်ပေးပါ။ Key တွေကို Admin ပဲမြင်ရပါတယ် — ဝယ်သူ မမြင်ရပါဘူး။</p>
-        <div class="key-form">
-          <select id="stockProduct" class="cat-group-name" style="margin-bottom:0;"></select>
-          <select id="stockServer" class="cat-group-name" style="margin-bottom:0;"></select>
-          <select id="stockPack" class="cat-group-name" style="margin-bottom:0;"></select>
-          <textarea id="stockKeysInput" class="cat-group-name" rows="3" placeholder="Key တစ်ကြောင်းချင်းစီ — ဥပမာ&#10;XXXX-XXXX-XXXX&#10;YYYY-YYYY-YYYY" style="margin-bottom:0;resize:vertical;"></textarea>
-          <button type="button" class="mini-btn" id="addStockBtn">➕ Stock ထည့်မည်</button>
-        </div>
-        <div id="stockCountsList" style="margin-top:12px;"><div class="empty-msg">Stock မရှိသေးပါ</div></div>
-      </div>
-
-      <div class="card">
-        <div class="section-label">Product အသစ် ထည့်ရန်</div>
-        <p class="hint" style="margin-bottom:14px;">Brand အသစ် (ဥပမာ Surfshark) ထည့်ချင်ရင် ဒီမှာ ထည့်ပါ — ထည့်ပြီးရင် အပေါ်က Editor မှာ Pack တွေ ထည့်ပြီး <b>သိမ်းမည်</b> ကို နှိပ်မှ ဆိုင်မှာ ပေါ်ပါမယ်။</p>
-        <div class="key-form">
-          <input type="text" id="addProductId" class="cat-group-name" placeholder="id — ဥပမာ surfshark (အင်္ဂလိပ်စာလုံးအသေးသာ)" style="margin-bottom:0;">
-          <input type="text" id="addProductName" class="cat-group-name" placeholder="နာမည် — ဥပမာ Surfshark" style="margin-bottom:0;">
-          <select id="addProductCat" class="cat-group-name" style="margin-bottom:0;"><option value="vpn">VPN</option><option value="ai">AI</option><option value="design">Design</option><option value="telegram">Telegram</option></select>
-          <input type="text" id="addProductLogo" class="cat-group-name" placeholder="Logo URL (မရှိရင် ဗလာ)" style="margin-bottom:0;">
-          <select id="addProductField" class="cat-group-name" style="margin-bottom:0;"><option value="email">Email</option><option value="telegram">Telegram @username</option></select>
-          <input type="text" id="addProductPlatforms" class="cat-group-name" placeholder="Platform များ — ဥပမာ PC, Mobile" style="margin-bottom:0;">
-          <label class="cat-meta-key"><input type="checkbox" id="addProductNeedsKey"> 🔑 Key လိုတယ်</label>
-          <button type="button" class="mini-btn" id="addProductBtn">＋ Product ထည့်မည်</button>
-        </div>
-      </div>
-    </div>
 
     <!-- ============ BANNERS PANEL ============ -->
     <div id="bannersPanel" style="display:none;">
@@ -575,22 +459,6 @@
       </div>
     </div>
 
-    <!-- ============ WALLET PANEL ============ -->
-    <div id="walletPanel" style="display:none;">
-      <div class="card">
-        <div class="section-label">💰 ငွေဖြည့် ပမာဏ ခလုတ်များ (Admin သတ်မှတ်ချက်)</div>
-        <p class="hint" style="margin-bottom:14px;">ဝယ်သူဘက်မှာ ပြမယ့် ငွေဖြည့် ပမာဏ ခလုတ်တွေ — ကော်မာနဲ့ ခြားပြီး ရိုက်ပါ။ ဥပမာ <b>50,500,1000,5000,10000</b> (Ks)။ သိမ်းပြီးရင် ဆိုင်မှာ ချက်ချင်း ပြောင်းပါမယ်။</p>
-        <div class="key-form">
-          <input type="text" id="walletAmountsInput" class="cat-group-name" value="50,500,1000,5000,10000" style="margin-bottom:0;">
-          <button type="button" class="submit-btn" id="saveWalletAmountsBtn" style="width:auto;padding:11px 22px;font-size:14px;">💾 ပမာဏများ သိမ်းမည်</button>
-          <span class="save-status" id="walletAmountsStatus"></span>
-        </div>
-      </div>
-      <div class="card">
-        <div class="section-label">👛 ငွေဖြည့် တောင်းဆိုမှုများ</div>
-        <div id="topupRequestsList"><div class="empty-msg">Loading...</div></div>
-      </div>
-    </div>
 
   </div>
 </div>
@@ -673,9 +541,7 @@ auth.onAuthStateChanged(user => {
     document.getElementById('whoAmI').textContent = user.email;
     startListeningOrders();
     loadBanners();
-    loadDigitalData();
     loadShopStatus();
-    loadWalletAdmin();
   } else {
     loginScreen.style.display = 'block';
     dashboard.style.display = 'none';
@@ -685,35 +551,25 @@ auth.onAuthStateChanged(user => {
 
 /* ---------- Page tabs: Orders <-> Banners ---------- */
 const ordersPageTab = document.getElementById('ordersPageTab');
-const digitalPageTab = document.getElementById('digitalPageTab');
 const bannersPageTab = document.getElementById('bannersPageTab');
-const walletPageTab = document.getElementById('walletPageTab');
 const ordersPanel = document.getElementById('ordersPanel');
-const digitalPanel = document.getElementById('digitalPanel');
 const bannersPanel = document.getElementById('bannersPanel');
-const walletPanel = document.getElementById('walletPanel');
 
 function showAdminPage(page) {
-  const pages = { orders: [ordersPageTab, ordersPanel], digital: [digitalPageTab, digitalPanel], banners: [bannersPageTab, bannersPanel], wallet: [walletPageTab, walletPanel] };
+  const pages = { orders: [ordersPageTab, ordersPanel], banners: [bannersPageTab, bannersPanel] };
   Object.keys(pages).forEach(k => {
     pages[k][0].classList.toggle('active', k === page);
     pages[k][1].style.display = k === page ? 'block' : 'none';
   });
-  // Stock + Add Product section: visible on Orders and Digital only.
-  const sps = document.getElementById('stockProductSection');
-  if (sps) sps.style.display = (page === 'orders' || page === 'digital') ? 'block' : 'none';
 }
 ordersPageTab.addEventListener('click', () => showAdminPage('orders'));
-digitalPageTab.addEventListener('click', () => showAdminPage('digital'));
 bannersPageTab.addEventListener('click', () => showAdminPage('banners'));
-walletPageTab.addEventListener('click', () => showAdminPage('wallet'));
 
 /* =========================================================
    ORDERS
    ========================================================= */
 let allOrders = [];
 let currentFilter = 'pending';
-let currentTypeFilter = 'all';
 
 function startListeningOrders() {
   unsubscribe = db.collection('orders')
@@ -733,7 +589,6 @@ function renderStats() {
   document.getElementById('statPending').textContent = allOrders.filter(o => o.status === 'pending').length;
   document.getElementById('statCompleted').textContent = allOrders.filter(o => o.status === 'completed').length;
   document.getElementById('statRejected').textContent = allOrders.filter(o => o.status === 'rejected').length;
-  renderProfit();
 }
 
 document.querySelectorAll('.tabs .tab').forEach(tab => {
@@ -752,12 +607,7 @@ function fmtTime(ts) {
 
 function renderOrders() {
   const list = document.getElementById('ordersList');
-  const filtered = allOrders.filter(o => {
-    if (currentFilter !== 'all' && o.status !== currentFilter) return false;
-    if (currentTypeFilter === 'game' && o.productType === 'digital') return false;
-    if (currentTypeFilter === 'digital' && o.productType !== 'digital') return false;
-    return true;
-  });
+  const filtered = allOrders.filter(o => currentFilter === 'all' || o.status === currentFilter);
 
   if (filtered.length === 0) {
     list.innerHTML = `<div class="empty-state">Order မရှိသေးပါ</div>`;
@@ -772,12 +622,12 @@ function renderOrders() {
           <div class="v">#${o.orderId || o.id.slice(0,8)}</div>
         </div>
         <div class="col">
-          <div class="k">${digitalAccountLabel(o)}</div>
-          <div class="v">${digitalAccountValue(o)}</div>
+          <div class="k">${orderAccountLabel(o)}</div>
+          <div class="v">${orderAccountValue(o)}</div>
         </div>
         <div class="col">
           <div class="k">Pack</div>
-          <div class="v">${escapeHtml(o.packLabel)}${o.quantity && o.quantity > 1 ? ` x${o.quantity}` : ''}${o.productType === 'digital' ? `<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">💎 ${escapeHtml(liveProductName(o.game))}${o.server ? ' • ' + escapeHtml(o.server) : ''}</div>` : ''}</div>
+          <div class="v">${escapeHtml(o.packLabel)}${o.quantity && o.quantity > 1 ? ` x${o.quantity}` : ''}${o.productType === 'digital' ? `<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">💎 ${escapeHtml(o.gameName || o.game || '')}${o.server ? ' • ' + escapeHtml(o.server) : ''}</div>` : ''}</div>
         </div>
         <div class="col">
           <div class="k">Total</div>
@@ -792,8 +642,7 @@ function renderOrders() {
         </div>
       </div>
       ${o.email ? `<div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">✉️ ${escapeHtml(o.email)}</div>` : ''}
-      ${digitalProfitLine(o)}
-      ${o.paymentMethod === 'wallet' ? `<div style="font-size:12px;margin-top:6px;">👛 Wallet နဲ့ ဝယ်သည်${walletLoaded ? ' — ဝယ်သူ လက်ကျန် <b>' + balanceFor(o.ownerUid).toLocaleString() + ' Ks</b>' : ''}</div>` : ''}
+      ${o.paymentMethod === 'wallet' ? `<div style="font-size:12px;margin-top:6px;">👛 Wallet နဲ့ ဝယ်သည်</div>` : ''}
       ${digitalKeyLine(o)}
       <div class="order-actions">
         ${o.status === 'pending' ? `
@@ -833,10 +682,22 @@ function renderOrders() {
     });
   });
 }
+// Account label/value for an order card. The Digital Product branch is only
+// for orders placed before Digital Product was removed.
+function orderAccountLabel(o) {
+  if (o.productType !== 'digital') return 'Player / Zone';
+  return o.game === 'telegram' ? 'Telegram Username' : 'Email';
+}
+function orderAccountValue(o) {
+  if (o.productType !== 'digital') {
+    return `${escapeHtml(o.playerId)}${o.zoneId ? ' / ' + escapeHtml(o.zoneId) : ''}${o.username ? `<div style="font-size:11px;color:var(--success);margin-top:2px;">${escapeHtml(o.username)}</div>` : ''}`;
+  }
+  return escapeHtml(o.playerId);
+}
 function digitalKeyLine(o) {
   if (o.productType !== 'digital') return '';
   if (o.licenseKey) return `<div style="font-size:12px;margin-top:6px;">🔑 Key: <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;">${escapeHtml(o.licenseKey)}</code> <button type="button" class="mini-btn" data-copykey="${escapeHtml(o.licenseKey)}">Copy</button></div>`;
-  if (o.status === 'completed' && productNeedsKey(o.game)) return `<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><span style="font-size:12px;color:var(--text-muted);">🔑 Key မပါသေးပါ:</span><input type="text" class="manual-key-input" placeholder="License Key ရိုက်ထည့်ပါ" style="flex:1;min-width:140px;"><button type="button" class="act-btn approve" data-manual-key="${o.id}">Key ထည့်မည်</button></div>`;
+  if (o.status === 'completed') return `<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><span style="font-size:12px;color:var(--text-muted);">🔑 Key မပါသေးပါ:</span><input type="text" class="manual-key-input" placeholder="License Key ရိုက်ထည့်ပါ" style="flex:1;min-width:140px;"><button type="button" class="act-btn approve" data-manual-key="${o.id}">Key ထည့်မည်</button></div>`;
   return '';
 }
 
@@ -861,33 +722,10 @@ async function updateStatus(docId, newStatus, btn) {
       reviewedAt: firebase.firestore.FieldValue.serverTimestamp(),
       reviewedBy: auth.currentUser.email
     };
-    // Digital order completed -> stamp its cost + profit now, so later cost
-    // changes never rewrite history. Re-open/reject clears the stamp.
+    // Rejecting an old Digital Product order removes its key, as before.
     const order = allOrders.find(o => o.id === docId);
-    if (order && order.productType === 'digital') {
-      if (newStatus === 'completed') {
-        const cost = costOf(order.game, order.server, order.packLabel);
-        if (cost !== null) {
-          const qty = order.quantity || 1;
-          const revenue = order.totalPrice || (order.packPrice || 0) * qty;
-          update.costPrice = cost;
-          update.profit = revenue - cost * qty;
-        }
-        // Key stock: if a key is stocked for this pack, assign the oldest
-        // one now (FIFO). Out of stock -> leave it for manual key entry
-        // (buy-on-demand), exactly as before.
-        if (!order.licenseKey) {
-          const stockedKey = takeKeyFromStock(order.game, order.server, order.packLabel);
-          if (stockedKey) update.licenseKey = stockedKey;
-        }
-      } else {
-        update.costPrice = firebase.firestore.FieldValue.delete();
-        update.profit = firebase.firestore.FieldValue.delete();
-        // Re-opening keeps the key on the order; rejecting removes it.
-        if (newStatus === 'rejected' && order.licenseKey) {
-          update.licenseKey = firebase.firestore.FieldValue.delete();
-        }
-      }
+    if (order && order.productType === 'digital' && newStatus === 'rejected' && order.licenseKey) {
+      update.licenseKey = firebase.firestore.FieldValue.delete();
     }
     await db.collection('orders').doc(docId).update(update);
   } catch (err) {
@@ -897,135 +735,6 @@ async function updateStatus(docId, newStatus, btn) {
   }
 }
 
-/* =========================================================
-   DIGITAL PRODUCTS — admin-managed prices + profit (no Sheet)
-   Firestore:
-     config/digitalCatalog — { products: { telegram: [{group, items:[{label, price, active}]}...] } }
-       Public read: the storefront loads sell prices from here.
-       Admin-only write. If the doc is missing/unreachable the storefront
-       falls back to the prices baked into its own file.
-     config/digitalCosts — { costs: { "telegram|1လ": 20000, ... } }
-       Admin-only read/write. The storefront NEVER reads this doc, so
-       cost prices stay invisible to customers.
-   Profit counts only Completed digital orders. Marking an order completed
-   stamps its per-unit cost + total profit onto the order doc, so later
-   cost changes never rewrite history. Re-opening/rejecting clears the stamp.
-   ========================================================= */
-const DIGITAL_PRODUCT_IDS = ['telegram', 'gemini', 'chatgpt', 'claude', 'canva', 'express', 'nord'];
-const DIGITAL_PRODUCT_NAMES = {
-  telegram: 'Telegram Premium', gemini: 'Google AI Pro (Gemini)', chatgpt: 'ChatGPT Plus',
-  claude: 'Claude Pro', canva: 'Canva Pro', express: 'ExpressVPN', nord: 'NordVPN'
-};
-const DEFAULT_DIGITAL_CATALOG = {
-  telegram: [{ group: 'Telegram Premium 👑', items: [
-    { label: '1 လ', price: 27500, active: true },
-    { label: '3 လ', price: 62000, active: true },
-    { label: '6 လ', price: 85000, active: true },
-    { label: '1 နှစ်', price: 145000, active: true } ] }],
-  gemini: [{ group: 'Google AI Pro (Gemini Advanced)', items: [
-    { label: '1 လ', price: 110000, active: true } ] }],
-  chatgpt: [{ group: 'ChatGPT Plus', items: [
-    { label: '1 လ', price: 110000, active: true } ] }],
-  claude: [{ group: 'Claude Pro', items: [
-    { label: '1 လ', price: 110000, active: true } ] }],
-  canva: [{ group: 'Canva Pro', items: [
-    { label: '1 လ', price: 10000, active: true },
-    { label: '3 လ', price: 27000, active: true },
-    { label: '6 လ', price: 54000, active: true },
-    { label: '1 နှစ်', price: 102000, active: true } ] }],
-  express: [{ server: 'PC', group: 'ExpressVPN — PC 💻', items: [
-    { label: '1 လ', price: 65000, active: true },
-    { label: '3 လ', price: 175000, active: true },
-    { label: '1 နှစ်', price: 450000, active: true } ] },
-    { server: 'Mobile', group: 'ExpressVPN — Mobile 📱', items: [
-    { label: '1 လ', price: 45000, active: true },
-    { label: '3 လ', price: 120000, active: true },
-    { label: '1 နှစ်', price: 320000, active: true } ] }],
-  nord: [{ server: 'PC', group: 'NordVPN — PC 💻', items: [
-    { label: '1 လ', price: 65000, active: true },
-    { label: '3 လ', price: 170000, active: true },
-    { label: '1 နှစ်', price: 380000, active: true } ] },
-    { server: 'Mobile', group: 'NordVPN — Mobile 📱', items: [
-    { label: '1 လ', price: 40000, active: true },
-    { label: '3 လ', price: 110000, active: true },
-    { label: '1 နှစ်', price: 280000, active: true } ] }]
-};
-let digitalCatalog = null;
-let digitalCosts = {};
-// Product meta — the Admin-editable product list (names, categories, logos,
-// account field, platforms, key flag). Lives in config/digitalCatalog.meta.
-// DEFAULT_DIGITAL_META is the fallback before the Admin saves anything;
-// once meta is saved, ITS keys are the product list (a deleted product stays
-// deleted). The storefront renders its product cards from the same meta.
-const DEFAULT_DIGITAL_META = {
-  telegram: { name: 'Telegram Premium', cat: 'telegram', logo: 'https://cdn.simpleicons.org/telegram/26A5E4', field: 'telegram', needsKey: false, platforms: [] },
-  gemini: { name: 'Google AI Pro (Gemini)', cat: 'ai', logo: 'https://cdn.simpleicons.org/googlegemini/4285F4', field: 'email', needsKey: false, platforms: [] },
-  chatgpt: { name: 'ChatGPT Plus', cat: 'ai', logo: 'https://cdn.simpleicons.org/openai/000000', field: 'email', needsKey: false, platforms: [] },
-  claude: { name: 'Claude Pro', cat: 'ai', logo: 'https://cdn.simpleicons.org/anthropic/D97757', field: 'email', needsKey: false, platforms: [] },
-  canva: { name: 'Canva Pro', cat: 'design', logo: 'https://cdn.simpleicons.org/canva/00C4CC', field: 'email', needsKey: false, platforms: [] },
-  express: { name: 'ExpressVPN', cat: 'vpn', logo: 'https://cdn.simpleicons.org/expressvpn/DA3941', field: 'email', needsKey: true, platforms: ['PC', 'Mobile'] },
-  nord: { name: 'NordVPN', cat: 'vpn', logo: 'https://cdn.simpleicons.org/nordvpn/4687FF', field: 'email', needsKey: true, platforms: ['PC', 'Mobile'] }
-};
-let digitalMeta = null;
-function metaOf(game) {
-  if (digitalMeta && digitalMeta[game]) return digitalMeta[game];
-  return DEFAULT_DIGITAL_META[game] || { name: game, cat: 'vpn', logo: '', field: 'email', needsKey: false, platforms: [] };
-}
-function liveProductIds() {
-  if (digitalMeta) return Object.keys(digitalMeta);
-  return Object.keys(DEFAULT_DIGITAL_META);
-}
-function liveProductName(game) {
-  const m = metaOf(game);
-  return (m && m.name) || DIGITAL_PRODUCT_NAMES[game] || game;
-}
-function productNeedsKey(game) {
-  const m = metaOf(game);
-  return !!(m && m.needsKey);
-}
-// Costs are per pack AND per Platform: "express|PC|1 လ" is a different
-// cost from "express|Mobile|1 လ". Old "game|label" keys (saved before the
-// Platform split) still work as a fallback.
-function costKey(game, server, label) { return game + '|' + (server || '') + '|' + label; }
-function costOf(game, server, label) {
-  let v = digitalCosts[costKey(game, server, label)];
-  if (typeof v !== 'number') v = digitalCosts[game + '|' + label];
-  return (typeof v === 'number' && v >= 0) ? v : null;
-}
-function catalogProducts() {
-  const src = (digitalCatalog && digitalCatalog.products) || DEFAULT_DIGITAL_CATALOG;
-  return JSON.parse(JSON.stringify(src));
-}
-
-async function loadDigitalData() {
-  try {
-    const catSnap = await db.collection('config').doc('digitalCatalog').get();
-    if (catSnap.exists) {
-      digitalCatalog = catSnap.data();
-      digitalMeta = (catSnap.data() && catSnap.data().meta) || null;
-    }
-  } catch (err) { console.error('digitalCatalog load failed:', err); }
-  try {
-    const costSnap = await db.collection('config').doc('digitalCosts').get();
-    if (costSnap.exists) digitalCosts = (costSnap.data() && costSnap.data().costs) || {};
-  } catch (err) { console.error('digitalCosts load failed:', err); }
-  try {
-    const keysSnap = await db.collection('config').doc('digitalKeys').get();
-    if (keysSnap.exists) digitalKeys = (keysSnap.data() && keysSnap.data().keys) || {};
-  } catch (err) { console.error('digitalKeys load failed:', err); }
-  try {
-    const wSnap = await db.collection('config').doc('walletSettings').get();
-    if (wSnap.exists && Array.isArray((wSnap.data() || {}).amounts)) {
-      walletAmounts = (wSnap.data().amounts || []).map(Number).filter(n => n > 0);
-      const wInput = document.getElementById('walletAmountsInput');
-      if (wInput && walletAmounts.length) wInput.value = walletAmounts.join(',');
-    }
-  } catch (err) { console.error('walletSettings load failed:', err); }
-  renderCatalogEditor();
-  renderProfit();
-  refreshStockCounts();
-  initStockForm();
-}
 
 /* ---------- Shop open / close ---------- */
 // config/shopStatus: { open, message, updatedAt }. Public read (the
@@ -1065,507 +774,6 @@ document.getElementById('saveShopStatusBtn').addEventListener('click', async () 
   btn.disabled = false;
 });
 
-/* =========================================================
-   WALLET + KEY STOCK
-   Wallet balance is DERIVED (approved top-ups minus wallet-paid
-   orders), so no balance document exists and nobody can edit a
-   balance directly. Stock keys live in config/digitalKeys
-   (admin-only); only COUNTS are published in digitalCatalog.stock
-   so the storefront can show the "instant" badge.
-   ========================================================= */
-let digitalKeys = {};          // { "game|server|label": ["KEY1", ...] }
-let digitalStockCounts = {};   // { "game|server|label": n } — mirrored into digitalCatalog.stock
-let walletAmounts = [50, 500, 1000, 5000, 10000];
-let allTopups = [];
-let walletUnsub = null;
-let walletLoaded = false;
-
-function stockKey(game, server, label) { return game + '|' + (server || '') + '|' + label; }
-function stockCountFor(game, server, label) {
-  const arr = digitalKeys[stockKey(game, server, label)];
-  return Array.isArray(arr) ? arr.length : 0;
-}
-function refreshStockCounts() {
-  digitalStockCounts = {};
-  Object.keys(digitalKeys).forEach(k => { digitalStockCounts[k] = digitalKeys[k].length; });
-  const list = document.getElementById('stockCountsList');
-  if (list) {
-    const rows = Object.keys(digitalStockCounts).filter(k => digitalStockCounts[k] > 0).sort();
-    if (!rows.length) { list.innerHTML = '<div class="empty-msg">Stock မရှိသေးပါ</div>'; }
-    else {
-      list.innerHTML = rows.map(k => {
-        const parts = k.split('|');
-        const name = liveProductName(parts[0]) + (parts[1] ? ' • ' + escapeHtml(parts[1]) : '') + ' • ' + escapeHtml(parts[2]);
-        return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--border-glass);font-size:13px;"><span>${name}</span><span><b>${digitalStockCounts[k]} ခု</b> <button type="button" class="mini-btn" data-clear-stock="${escapeHtml(k)}">🗑 ရှင်းမည်</button></span></div>`;
-      }).join('');
-      list.querySelectorAll('[data-clear-stock]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          if (!confirm('ဒီ Pack ရဲ့ Stock အားလုံး ဖျက်မှာ သေချာလား?')) return;
-          delete digitalKeys[btn.dataset.clearStock];
-          refreshStockCounts();
-          await saveStock();
-        });
-      });
-    }
-  }
-}
-async function saveStock() {
-  try {
-    await db.collection('config').doc('digitalKeys').set({ keys: digitalKeys, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-    await db.collection('config').doc('digitalCatalog').set({ stock: digitalStockCounts }, { merge: true });
-  } catch (err) { console.error(err); showToast('Stock သိမ်းခြင်း မအောင်မြင်ပါ: ' + err.message, 'error'); }
-}
-// Take the oldest key (FIFO) for an order; returns '' when out of stock.
-function takeKeyFromStock(game, server, label) {
-  const k = stockKey(game, server, label);
-  const arr = digitalKeys[k];
-  if (!Array.isArray(arr) || !arr.length) return '';
-  const key = arr.shift();
-  refreshStockCounts();
-  saveStock();
-  return key;
-}
-function initStockForm() {
-  const prodSel = document.getElementById('stockProduct');
-  const servSel = document.getElementById('stockServer');
-  const packSel = document.getElementById('stockPack');
-  if (!prodSel || !servSel || !packSel) return;
-  const keyProducts = liveProductIds().filter(g => metaOf(g) && metaOf(g).needsKey);
-  prodSel.innerHTML = keyProducts.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(metaOf(g).name || g)}</option>`).join('');
-  const fillServers = () => {
-    const g = prodSel.value;
-    const plats = (metaOf(g) && metaOf(g).platforms) || [];
-    servSel.innerHTML = plats.length
-      ? plats.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('')
-      : '<option value="">— Platform မရှိ —</option>';
-    fillPacks();
-  };
-  const fillPacks = () => {
-    const g = prodSel.value;
-    const server = servSel.value;
-    const groups = (catalogProducts()[g] || []).filter(gr => !server || !gr.server || gr.server === server);
-    const labels = [];
-    groups.forEach(gr => (gr.items || []).forEach(it => { if (it.label && !labels.includes(it.label)) labels.push(it.label); }));
-    packSel.innerHTML = labels.length
-      ? labels.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('')
-      : '<option value="">— Pack မရှိသေးပါ —</option>';
-  };
-  prodSel.onchange = fillServers;
-  servSel.onchange = fillPacks;
-  fillServers();
-}
-document.getElementById('addStockBtn').addEventListener('click', async () => {
-  const g = document.getElementById('stockProduct').value;
-  const server = document.getElementById('stockServer').value;
-  const label = document.getElementById('stockPack').value;
-  const raw = document.getElementById('stockKeysInput').value.split('\n').map(s => s.trim()).filter(Boolean);
-  if (!g || !label) { showToast('Product နဲ့ Pack ရွေးပေးပါ', 'error'); return; }
-  if (!raw.length) { showToast('Key ရိုက်ထည့်ပေးပါ — တစ်ကြောင်းကို တစ်ခု', 'error'); return; }
-  const k = stockKey(g, server, label);
-  if (!Array.isArray(digitalKeys[k])) digitalKeys[k] = [];
-  const before = digitalKeys[k].length;
-  raw.forEach(key => { if (!digitalKeys[k].includes(key)) digitalKeys[k].push(key); });
-  document.getElementById('stockKeysInput').value = '';
-  refreshStockCounts();
-  await saveStock();
-  showToast(`Stock ထည့်ပြီးပါပြီ — ${digitalKeys[k].length - before} ခု အသစ် (စုစုပေါင်း ${digitalKeys[k].length} ခု)`, 'success');
-});
-
-/* ---------- Wallet: top-up requests + amounts ---------- */
-function balanceFor(uid) {
-  if (!uid) return 0;
-  const topped = allTopups.filter(t => t.ownerUid === uid && t.status === 'approved').reduce((s, t) => s + (Number(t.amount) || 0), 0);
-  const spent = allOrders.filter(o => o.ownerUid === uid && o.paymentMethod === 'wallet' && (o.status === 'pending' || o.status === 'completed')).reduce((s, o) => s + (Number(o.totalPrice) || (Number(o.packPrice) || 0) * (Number(o.quantity) || 1)), 0);
-  return topped - spent;
-}
-function loadWalletAdmin() {
-  if (walletUnsub) return;
-  try {
-    walletUnsub = db.collection('topups').onSnapshot(snap => {
-      allTopups = snap.docs.map(d => { const t = d.data() || {}; return { ...t, id: d.id, createdAtMs: t.createdAt && t.createdAt.toDate ? t.createdAt.toDate().getTime() : 0 }; });
-      walletLoaded = true;
-      renderTopupRequests();
-      renderOrders();
-    }, err => console.error('Top-ups listen failed:', err));
-  } catch (err) { console.error('Wallet admin load failed:', err); }
-}
-function renderTopupRequests() {
-  const list = document.getElementById('topupRequestsList');
-  if (!list) return;
-  if (!allTopups.length) { list.innerHTML = '<div class="empty-msg">တောင်းဆိုမှု မရှိသေးပါ</div>'; return; }
-  const sorted = [...allTopups].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-  list.innerHTML = sorted.slice(0, 100).map(t => `
-    <div class="order-card">
-      <div class="order-main">
-        <div class="col"><div class="k">ပမာဏ</div><div class="v">${(Number(t.amount) || 0).toLocaleString()} Ks</div></div>
-        <div class="col"><div class="k">နည်းလမ်း</div><div class="v">${escapeHtml(t.paymentMethod || '')}</div></div>
-        <div class="col"><div class="k">ဝယ်သူ</div><div class="v">${escapeHtml((t.ownerUid || '').slice(0, 8))}…<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">လက်ကျန် ${balanceFor(t.ownerUid).toLocaleString()} Ks</div></div></div>
-        <div class="col"><div class="k">Status / Time</div><div class="v"><span class="badge ${t.status}">${t.status}</span><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${fmtTime(t.createdAt)}</div></div></div>
-      </div>
-      <div class="order-actions">
-        ${t.status === 'pending' ? `
-          <button class="act-btn approve" data-topup-approve="${t.id}">✓ Approve</button>
-          <button class="act-btn reject" data-topup-reject="${t.id}">✕ Reject</button>
-        ` : ''}
-      </div>
-    </div>
-  `).join('');
-  list.querySelectorAll('[data-topup-approve]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      btn.disabled = true;
-      try {
-        await db.collection('topups').doc(btn.dataset.topupApprove).update({ status: 'approved', reviewedAt: firebase.firestore.FieldValue.serverTimestamp(), reviewedBy: auth.currentUser.email });
-        showToast('ငွေဖြည့်ခြင်း Approve လုပ်ပြီးပါပြီ — ဝယ်သူ Balance ထဲ ရောက်ပါပြီ', 'success');
-      } catch (err) { console.error(err); showToast('Approve မအောင်မြင်ပါ: ' + err.message, 'error'); btn.disabled = false; }
-    });
-  });
-  list.querySelectorAll('[data-topup-reject]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      if (!confirm('ဒီ ငွေဖြည့်တောင်းဆိုမှုကို Reject လုပ်မှာ သေချာလား?')) return;
-      btn.disabled = true;
-      try {
-        await db.collection('topups').doc(btn.dataset.topupReject).update({ status: 'rejected', reviewedAt: firebase.firestore.FieldValue.serverTimestamp(), reviewedBy: auth.currentUser.email });
-        showToast('Reject လုပ်ပြီးပါပြီ', 'success');
-      } catch (err) { console.error(err); showToast('Reject မအောင်မြင်ပါ: ' + err.message, 'error'); btn.disabled = false; }
-    });
-  });
-}
-document.getElementById('saveWalletAmountsBtn').addEventListener('click', async () => {
-  const raw = document.getElementById('walletAmountsInput').value.split(',').map(s => Number(s.trim())).filter(n => n > 0);
-  if (!raw.length) { showToast('ပမာဏ မှန်အောင် ရိုက်ပါ — ဥပမာ 50,500,1000,5000,10000', 'error'); return; }
-  const btn = document.getElementById('saveWalletAmountsBtn');
-  const st = document.getElementById('walletAmountsStatus');
-  btn.disabled = true;
-  try {
-    await db.collection('config').doc('walletSettings').set({ amounts: raw, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-    walletAmounts = raw;
-    if (st) st.textContent = '✓ သိမ်းပြီးပါပြီ';
-    showToast('ငွေဖြည့် ပမာဏများ သိမ်းပြီးပါပြီ', 'success');
-  } catch (err) { console.error(err); showToast('သိမ်းခြင်း မအောင်မြင်ပါ: ' + err.message, 'error'); }
-  btn.disabled = false;
-});
-
-/* ---------- Profit ---------- */
-function digitalCompletedOrders() {
-  return allOrders.filter(o => o.productType === 'digital' && o.status === 'completed');
-}
-function orderProfit(o) {
-  const qty = o.quantity || 1;
-  const revenue = o.totalPrice || (o.packPrice || 0) * qty;
-  if (typeof o.profit === 'number') return { revenue, cost: revenue - o.profit, profit: o.profit, known: true };
-  const cost = costOf(o.game, o.server, o.packLabel);
-  if (cost === null) return { revenue, cost: null, profit: null, known: false };
-  const c = cost * qty;
-  return { revenue, cost: c, profit: revenue - c, known: true };
-}
-function renderProfit() {
-  const revEl = document.getElementById('statDigRevenue');
-  if (!revEl) return;
-  const done = digitalCompletedOrders();
-  let revenue = 0, cost = 0, profit = 0, unknown = 0;
-  const byProduct = {};
-  done.forEach(o => {
-    const p = orderProfit(o);
-    revenue += p.revenue;
-    const key = o.game || 'unknown';
-    if (!byProduct[key]) byProduct[key] = { orders: 0, revenue: 0, cost: 0, profit: 0, unknown: 0 };
-    byProduct[key].orders += 1;
-    byProduct[key].revenue += p.revenue;
-    if (p.known) { byProduct[key].cost += p.cost; byProduct[key].profit += p.profit; cost += p.cost; profit += p.profit; }
-    else { byProduct[key].unknown += 1; unknown += 1; }
-  });
-  revEl.textContent = revenue.toLocaleString();
-  document.getElementById('statDigCost').textContent = cost.toLocaleString();
-  document.getElementById('statDigProfit').textContent = profit.toLocaleString();
-  document.getElementById('statDigSold').textContent = done.length;
-  const wrap = document.getElementById('profitTableWrap');
-  if (!done.length) {
-    wrap.innerHTML = '<div class="empty-msg">ရောင်းပြီး Digital Order မရှိသေးပါ</div>';
-    return;
-  }
-  const rows = liveProductIds().filter(id => byProduct[id]).map(id => {
-    const b = byProduct[id];
-    return `<tr><td>${escapeHtml(liveProductName(id))}</td><td class="num">${b.orders}</td><td class="num">${b.revenue.toLocaleString()}</td><td class="num">${b.cost.toLocaleString()}</td><td class="num" style="color:var(--success);">${b.profit.toLocaleString()}</td><td class="num">${b.unknown ? 'အရင်း မသိ ' + b.unknown + ' ခု' : '—'}</td></tr>`;
-  }).join('');
-  wrap.innerHTML = `<table class="profit-table"><thead><tr><th>Product</th><th class="num">Orders</th><th class="num">ရောင်းရငွေ</th><th class="num">အရင်း</th><th class="num">အမြတ်</th><th class="num">မှတ်ချက်</th></tr></thead><tbody>${rows}</tbody></table>${unknown ? `<p class="hint">အရင်းဈေး မထည့်ထားတဲ့ Order ${unknown} ခုကို အမြတ်ထဲ ထည့်မတွက်ထားပါ — အရင်းဈေး ထည့်ပေးမှ အမြတ်မှန်ပါမယ်။</p>` : ''}`;
-}
-// Clear test profit: delete the Completed digital orders the profit is
-// computed from, so revenue/cost/profit go back to 0. Prices, costs and
-// Key Stock are untouched. The orders onSnapshot re-renders the profit.
-document.getElementById('clearProfitBtn').addEventListener('click', async () => {
-  const done = digitalCompletedOrders();
-  if (!done.length) { showToast('ရှင်းစရာ Completed Digital Order မရှိပါ', 'error'); return; }
-  if (!confirm(`Completed Digital Order ${done.length} ခု ဖျက်မည် — အရင်း/အမြတ် 0 ပြန်ဖြစ်မည်။ ရောင်းဈေး၊ အရင်းဈေးနဲ့ Key Stock က မပျက်ပါဘူး။ သေချာလား?`)) return;
-  const btn = document.getElementById('clearProfitBtn');
-  btn.disabled = true;
-  try {
-    const batch = db.batch();
-    done.forEach(o => batch.delete(db.collection('orders').doc(o.id)));
-    await batch.commit();
-    showToast(`Completed Digital Order ${done.length} ခု ဖျက်ပြီးပါပြီ — အမြတ် 0 ပြန်ဖြစ်ပါပြီ`, 'success');
-  } catch (err) {
-    console.error(err);
-    showToast('မအောင်မြင်ပါ: ' + err.message, 'error');
-    btn.disabled = false;
-  }
-});
-// Clear ALL test orders: every loaded order (game + digital, any
-// status). Confirm shows the total count first. Prices, costs and Key
-// Stock are untouched.
-document.getElementById('clearAllTestOrdersBtn').addEventListener('click', async () => {
-  const all = allOrders.slice();
-  if (!all.length) { showToast('ရှင်းစရာ Order မရှိပါ', 'error'); return; }
-  if (!confirm(`Order ${all.length} ခု လုံး ဖျက်မည် — Game + Digital၊ အခြေအနေမရွေး။ ဒါကို ပြန်ရအောင်လုပ်လို့ မရတော့ပါဘူး။ သေချာလား?`)) return;
-  const btn = document.getElementById('clearAllTestOrdersBtn');
-  btn.disabled = true;
-  try {
-    const batch = db.batch();
-    all.forEach(o => batch.delete(db.collection('orders').doc(o.id)));
-    await batch.commit();
-    showToast(`Order ${all.length} ခု ဖျက်ပြီးပါပြီ`, 'success');
-  } catch (err) {
-    console.error(err);
-    showToast('မအောင်မြင်ပါ: ' + err.message, 'error');
-    btn.disabled = false;
-  }
-});
-function digitalProfitLine(o) {
-  if (o.productType !== 'digital' || o.status !== 'completed') return '';
-  const p = orderProfit(o);
-  if (!p.known) return `<div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">💰 အမြတ်: အရင်းဈေး မထည့်ထားသေးပါ</div>`;
-  return `<div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">💰 အရင်း ${p.cost.toLocaleString()} Ks · အမြတ် <b style="color:var(--success);">${p.profit.toLocaleString()} Ks</b></div>`;
-}
-function digitalAccountLabel(o) {
-  if (o.productType !== 'digital') return 'Player / Zone';
-  return o.game === 'telegram' ? 'Telegram Username' : 'Email';
-}
-function digitalAccountValue(o) {
-  if (o.productType !== 'digital') {
-    return `${escapeHtml(o.playerId)}${o.zoneId ? ' / ' + escapeHtml(o.zoneId) : ''}${o.username ? `<div style="font-size:11px;color:var(--success);margin-top:2px;">${escapeHtml(o.username)}</div>` : ''}`;
-  }
-  return escapeHtml(o.playerId);
-}
-
-/* ---------- Catalog editor ---------- */
-function rowHtml(game, item, server) {
-  const cost = costOf(game, server, item.label);
-  return `<div class="cat-row">
-    <input type="text" class="cat-label" value="${escapeHtml(item.label)}" placeholder="Pack နာမည် (ဥပမာ 1 လ)">
-    <input type="number" class="cat-sell" value="${item.price}" min="0" step="500" placeholder="ရောင်းဈေး">
-    <input type="number" class="cat-cost" value="${cost === null ? '' : cost}" min="0" step="500" placeholder="အရင်းဈေး">
-    <span class="cat-profit none">—</span>
-    <input type="checkbox" class="cat-active" ${item.active !== false ? 'checked' : ''} title="ဆိုင်မှာ ပြမည်">
-    <button type="button" class="cat-del" title="ဒီ Pack ကို ဖျက်မည်">✕</button>
-  </div>`;
-}
-function updateRowProfit(row) {
-  const sellEl = row.querySelector('.cat-sell');
-  const costEl = row.querySelector('.cat-cost');
-  const el = row.querySelector('.cat-profit');
-  if (!sellEl || !costEl || !el) return;
-  const sell = Number(sellEl.value);
-  const costRaw = costEl.value.trim();
-  if (!sell || costRaw === '' || !(Number(costRaw) >= 0)) { el.textContent = '—'; el.classList.add('none'); return; }
-  const p = sell - Number(costRaw);
-  el.textContent = (p >= 0 ? '+' : '') + p.toLocaleString() + ' Ks';
-  el.classList.remove('none');
-}
-function platformOptionsFor(prodEl) {
-  const raw = prodEl.querySelector('.cat-meta-platforms');
-  return raw ? raw.value.split(',').map(s => s.trim()).filter(Boolean) : [];
-}
-function productSectionHtml(game, meta, groups) {
-  const m = meta || {};
-  const platforms = Array.isArray(m.platforms) ? m.platforms : [];
-  const groupHtml = (groups && groups.length ? groups : [{ group: m.name || game, items: [] }]).map(g => {
-    const opts = platforms.map(p => `<option value="${escapeHtml(p)}" ${g.server === p ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('');
-    return `<div class="cat-group">
-      <div class="cat-group-top">
-        <input type="text" class="cat-group-name" value="${escapeHtml(g.group)}" placeholder="Group နာမည်">
-        <select class="cat-group-server" title="ဒီ Group က ဘယ် Platform အတွက်လဲ">
-          <option value="">— Platform အားလုံး —</option>${opts}
-        </select>
-        <button type="button" class="mini-btn" data-del-group title="ဒီ Group ကို ဖျက်မည်">🗑</button>
-      </div>
-      <div class="cat-rows">${(g.items || []).map(it => rowHtml(game, it, g.server)).join('')}</div>
-      <button type="button" class="mini-btn" data-add-pack>＋ Pack အသစ်</button>
-    </div>`;
-  }).join('');
-  return `<div class="cat-product" data-game="${escapeHtml(game)}">
-    <div class="cat-head"><h3>${escapeHtml(m.name || game)}</h3><button type="button" class="mini-btn" data-add-group>＋ Group အသစ်</button><button type="button" class="mini-btn" data-del-product>🗑 Product ဖျက်မည်</button></div>
-    <div class="cat-meta">
-      <label>နာမည်<input type="text" class="cat-meta-name" value="${escapeHtml(m.name || '')}"></label>
-      <label>Category<select class="cat-meta-cat">
-        <option value="telegram" ${m.cat === 'telegram' ? 'selected' : ''}>Telegram</option>
-        <option value="ai" ${m.cat === 'ai' ? 'selected' : ''}>AI</option>
-        <option value="design" ${m.cat === 'design' ? 'selected' : ''}>Design</option>
-        <option value="vpn" ${m.cat === 'vpn' ? 'selected' : ''}>VPN</option>
-      </select></label>
-      <label>Logo URL<input type="text" class="cat-meta-logo" value="${escapeHtml(m.logo || '')}" placeholder="https://... (မရှိရင် ဗလာ)"></label>
-      <label>အကောင့်<select class="cat-meta-field">
-        <option value="email" ${m.field !== 'telegram' ? 'selected' : ''}>Email</option>
-        <option value="telegram" ${m.field === 'telegram' ? 'selected' : ''}>Telegram @username</option>
-      </select></label>
-      <label>Platform များ<input type="text" class="cat-meta-platforms" value="${escapeHtml(platforms.join(', '))}" placeholder="ဥပမာ PC, Mobile"></label>
-      <label class="cat-meta-key"><input type="checkbox" class="cat-meta-needskey" ${m.needsKey ? 'checked' : ''}> 🔑 Key လိုတယ်</label>
-    </div>
-    ${groupHtml}
-  </div>`;
-}
-function renderCatalogEditor() {
-  const ed = document.getElementById('catalogEditor');
-  if (!ed) return;
-  const products = catalogProducts();
-  let html = `<div class="cat-row cat-head-row"><span>Pack</span><span>ရောင်းဈေး (Ks)</span><span>အရင်းဈေး (Ks)</span><span style="text-align:right;">အမြတ်</span><span>ပြမည်</span><span></span></div>`;
-  liveProductIds().forEach(game => {
-    html += productSectionHtml(game, metaOf(game), products[game]);
-  });
-  ed.innerHTML = html;
-  // NOTE: the header row also has class .cat-row but no price inputs —
-  // updateRowProfit would throw on it, so exclude it here.
-  ed.querySelectorAll('.cat-row:not(.cat-head-row)').forEach(updateRowProfit);
-}
-document.getElementById('catalogEditor').addEventListener('input', e => {
-  const row = e.target.closest('.cat-row');
-  if (row) updateRowProfit(row);
-});
-document.getElementById('catalogEditor').addEventListener('click', e => {
-  const addPack = e.target.closest('[data-add-pack]');
-  if (addPack) {
-    const groupEl = addPack.closest('.cat-group');
-    const server = groupEl.querySelector('.cat-group-server').value;
-    const rowsEl = groupEl.querySelector('.cat-rows');
-    const tmp = document.createElement('div');
-    tmp.innerHTML = rowHtml(addPack.closest('.cat-product').dataset.game, { label: '', price: '', active: true }, server);
-    rowsEl.appendChild(tmp.firstElementChild);
-    return;
-  }
-  const addGroup = e.target.closest('[data-add-group]');
-  if (addGroup) {
-    const prodEl = addGroup.closest('.cat-product');
-    const game = prodEl.dataset.game;
-    const opts = platformOptionsFor(prodEl).map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
-    const tmp = document.createElement('div');
-    tmp.innerHTML = `<div class="cat-group">
-      <div class="cat-group-top">
-        <input type="text" class="cat-group-name" value="${escapeHtml(metaOf(game).name || game)}" placeholder="Group နာမည်">
-        <select class="cat-group-server" title="ဒီ Group က ဘယ် Platform အတွက်လဲ"><option value="">— Platform အားလုံး —</option>${opts}</select>
-        <button type="button" class="mini-btn" data-del-group title="ဒီ Group ကို ဖျက်မည်">🗑</button>
-      </div>
-      <div class="cat-rows">${rowHtml(game, { label: '', price: '', active: true }, '')}</div>
-      <button type="button" class="mini-btn" data-add-pack>＋ Pack အသစ်</button>
-    </div>`;
-    prodEl.appendChild(tmp.firstElementChild);
-    return;
-  }
-  const delProd = e.target.closest('[data-del-product]');
-  if (delProd) {
-    const prodEl = delProd.closest('.cat-product');
-    if (document.querySelectorAll('#catalogEditor .cat-product').length <= 1) { showToast('Product တစ်ခုတော့ ချန်ထားရပါမယ်', 'error'); return; }
-    if (!confirm(`"${prodEl.querySelector('.cat-meta-name').value || prodEl.dataset.game}" ကို Catalog ကနေ ဖျက်မှာ သေချာလား? (Save မနှိပ်မချင်း မသေချာသေးပါ)`)) return;
-    prodEl.remove();
-    return;
-  }
-  const delGroup = e.target.closest('[data-del-group]');
-  if (delGroup) {
-    const prodEl = delGroup.closest('.cat-product');
-    if (prodEl.querySelectorAll('.cat-group').length <= 1) { showToast('Group တစ်ခုတော့ ချန်ထားရပါမယ်', 'error'); return; }
-    if (!confirm('ဒီ Group ကို ဖျက်မှာ သေချာလား?')) return;
-    delGroup.closest('.cat-group').remove();
-    return;
-  }
-  const del = e.target.closest('.cat-del');
-  if (del) {
-    const rowsEl = del.closest('.cat-rows');
-    if (rowsEl.querySelectorAll('.cat-row').length <= 1) { showToast('Pack တစ်ခုတော့ ချန်ထားရပါမယ်', 'error'); return; }
-    del.closest('.cat-row').remove();
-  }
-});
-document.getElementById('saveCatalogBtn').addEventListener('click', async () => {
-  const btn = document.getElementById('saveCatalogBtn');
-  const statusEl = document.getElementById('catalogSaveStatus');
-  const products = {};
-  const meta = {};
-  const costs = {};
-  let error = null;
-  document.querySelectorAll('#catalogEditor .cat-product').forEach(prodEl => {
-    const game = prodEl.dataset.game;
-    const name = prodEl.querySelector('.cat-meta-name').value.trim();
-    const cat = prodEl.querySelector('.cat-meta-cat').value;
-    const logo = prodEl.querySelector('.cat-meta-logo').value.trim();
-    const field = prodEl.querySelector('.cat-meta-field').value;
-    const platforms = prodEl.querySelector('.cat-meta-platforms').value.split(',').map(s => s.trim()).filter(Boolean);
-    const needsKey = prodEl.querySelector('.cat-meta-needskey').checked;
-    if (!name) { error = 'Product နာမည် ဖြည့်ပေးပါ'; return; }
-    meta[game] = { name, cat, logo, field, needsKey, platforms, active: true };
-    const groups = [];
-    prodEl.querySelectorAll('.cat-group').forEach(groupEl => {
-      const groupName = groupEl.querySelector('.cat-group-name').value.trim();
-      const server = groupEl.querySelector('.cat-group-server').value;
-      const items = [];
-      groupEl.querySelectorAll('.cat-row').forEach(row => {
-        const label = row.querySelector('.cat-label').value.trim();
-        const sell = Number(row.querySelector('.cat-sell').value);
-        const costRaw = row.querySelector('.cat-cost').value.trim();
-        const cost = costRaw === '' ? null : Number(costRaw);
-        const active = row.querySelector('.cat-active').checked;
-        if (!label || !(sell > 0) || (cost !== null && !(cost >= 0))) { error = 'Pack နာမည် / ရောင်းဈေး / အရင်းဈေး မှားနေပါတယ် — စစ်ပေးပါ'; return; }
-        items.push({ label, price: sell, active });
-        if (cost !== null) costs[costKey(game, server, label)] = cost;
-      });
-      if (items.length) groups.push({ group: groupName || name, server: server || null, items });
-    });
-    products[game] = groups;
-  });
-  if (error) { showToast(error, 'error'); return; }
-  btn.disabled = true;
-  statusEl.textContent = 'သိမ်းနေသည်...';
-  try {
-    await db.collection('config').doc('digitalCatalog').set({ products, meta, stock: digitalStockCounts, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-    await db.collection('config').doc('digitalCosts').set({ costs, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-    digitalCatalog = { products, meta };
-    digitalMeta = meta;
-    digitalCosts = costs;
-    statusEl.textContent = '✓ သိမ်းပြီးပါပြီ — ဆိုင်မှာ ဈေးအသစ် ပေါ်ပါပြီ';
-    showToast('Digital ဈေးနှုန်းများ သိမ်းပြီးပါပြီ', 'success');
-    renderCatalogEditor();
-    renderProfit();
-  } catch (err) {
-    console.error(err);
-    statusEl.textContent = '';
-    showToast('သိမ်းခြင်း မအောင်မြင်ပါ: ' + err.message, 'error');
-  } finally { btn.disabled = false; }
-});
-document.getElementById('addProductBtn').addEventListener('click', () => {
-  const id = document.getElementById('addProductId').value.trim().toLowerCase();
-  const name = document.getElementById('addProductName').value.trim();
-  if (!/^[a-z0-9]{2,20}$/.test(id)) { showToast('Product id က အင်္ဂလိပ်စာလုံးအသေး/ဂဏန်း ၂–၂၀ လုံးပဲ ဖြစ်ရပါမယ် (ဥပမာ surfshark)', 'error'); return; }
-  if (liveProductIds().indexOf(id) !== -1) { showToast('ဒီ id ရှိပြီးသားပါ', 'error'); return; }
-  if (!name) { showToast('Product နာမည် ဖြည့်ပေးပါ', 'error'); return; }
-  const meta = {
-    name,
-    cat: document.getElementById('addProductCat').value,
-    logo: document.getElementById('addProductLogo').value.trim(),
-    field: document.getElementById('addProductField').value,
-    needsKey: document.getElementById('addProductNeedsKey').checked,
-    platforms: document.getElementById('addProductPlatforms').value.split(',').map(s => s.trim()).filter(Boolean)
-  };
-  const ed = document.getElementById('catalogEditor');
-  const tmp = document.createElement('div');
-  tmp.innerHTML = productSectionHtml(id, meta, [{ group: name, items: [{ label: '', price: '', active: true }] }]);
-  const section = tmp.firstElementChild;
-  ed.appendChild(section);
-  document.getElementById('addProductId').value = '';
-  document.getElementById('addProductName').value = '';
-  document.getElementById('addProductLogo').value = '';
-  document.getElementById('addProductPlatforms').value = '';
-  showToast(`"${name}" ထည့်ပြီးပါပြီ — Pack တွေ ထည့်ပြီး အောက်က သိမ်းမည်ကို နှိပ်ပါ`, 'success');
-  section.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
-document.getElementById('typeFilter').addEventListener('change', e => {
-  currentTypeFilter = e.target.value;
-  renderOrders();
-});
 
 /* =========================================================
    BANNERS
