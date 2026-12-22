@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>King Game Shop | Game Top-up</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A0E1C">
+<link rel="icon" type="image/png" sizes="192x192" href="king-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="king-apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="King Shop">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1647,8 +1655,10 @@
   </div>
 
   <div class="hero">
+    <img src="king-logo.png" alt="King Game-Shop logo" width="96" height="94" style="display:block;margin:0 auto 10px;width:96px;height:auto;background:#fff;border-radius:20px;padding:8px;box-sizing:border-box;box-shadow:0 8px 24px rgba(10,132,255,.25)">
     <h1>King Games-Shop</h1>
     <p>Game Top-up ကို အမြန်ဆုံး၊ စိတ်ချရဆုံး ဝန်ဆောင်မှု</p>
+    <button type="button" id="pwaInstallBtn" style="display:none;margin-top:14px;padding:10px 22px;border:none;border-radius:999px;background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 24px rgba(10,132,255,.35)">📲 App သွင်းမယ်</button>
   </div>
 
   <div class="main-tabs" id="mainTabsRow">
@@ -5389,6 +5399,35 @@ for (let i = 0; i < 6; i++) {
   p.style.animationDuration = (10 + Math.random() * 10) + 's';
   document.body.appendChild(p);
 }
+</script>
+<script>
+/* PWA install */
+(function(){
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+  var btn = document.getElementById('pwaInstallBtn');
+  if (!btn) return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) return;
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e; btn.style.display = 'inline-block';
+  });
+  window.addEventListener('appinstalled', function(){ btn.style.display = 'none'; deferred = null; });
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (isIOS) btn.style.display = 'inline-block';
+  btn.addEventListener('click', function(){
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred = null; btn.style.display = 'none'; });
+    } else if (isIOS) {
+      alert('App သွင်းရန်:\n1. အောက်က Share (⬆️) ခလုတ်ကို နှိပ်ပါ\n2. "Add to Home Screen" ကို ရွေးပါ\n3. "Add" နှိပ်ပါ');
+    } else {
+      alert('Browser menu (⋮) ကနေ "Install app" / "Add to Home screen" ကို ရွေးပါ');
+    }
+  });
+})();
 </script>
 </body>
 </html>
