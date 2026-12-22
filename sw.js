@@ -1,6 +1,6 @@
 /* King Game-Shop service worker — network-first so prices are never stale.
    Bump CACHE version when shell files change. */
-const CACHE = 'king-shop-v3';
+const CACHE = 'king-shop-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './king-logo.png',
   './king-icon-192.png', './king-icon-512.png', './king-icon-maskable-512.png', './king-apple-touch-icon.png'];
 /* Firebase SDK + fonts: cached so a slow/blocked CDN on first standalone
