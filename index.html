@@ -1035,7 +1035,7 @@
     position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120%);
     background:var(--panel-solid);border:1px solid var(--border-glass);
     padding:14px 20px;border-radius:18px;font-size:14px;max-width:90vw;
-    display:flex;align-items:center;gap:10px;z-index:50;
+    display:flex;align-items:center;gap:10px;z-index:50;pointer-events:none;
     transition:transform .3s ease;box-shadow:0 10px 30px rgba(40,50,120,0.18);
   }
   .toast.show{transform:translateX(-50%) translateY(0);}
@@ -2346,8 +2346,38 @@ const firebaseConfig = {
   appId: "1:870841528478:web:a8d145acc8df8073888b8f",
   measurementId: "G-TRP931BEBD"
 };
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
+/* Guarded init: if the Firebase CDN scripts fail to load (slow network,
+   VPN, first standalone-PWA open with no HTTP cache), an unguarded
+   firebase.initializeApp() throws and kills this whole script — every
+   tap handler after it never binds and the shop looks frozen. Fall back
+   to a no-op db shim so browsing/tapping keeps working; writes reject
+   visibly instead of pretending to succeed. */
+const db = (function(){
+  try {
+    if (typeof firebase !== 'undefined' && firebase.initializeApp && firebase.firestore) {
+      firebase.initializeApp(firebaseConfig);
+      return firebase.firestore();
+    }
+  } catch (e) { console.warn('Firebase init failed, shop continues without it:', e); }
+  console.warn('Firebase SDK unavailable — browsing works, orders need a refresh on a better connection.');
+  const emptySnap = { exists:false, empty:true, size:0, docs:[],
+    data:function(){ return {}; }, forEach:function(){} };
+  const offline = function(){ return Promise.reject(new Error('Firebase မချိတ်နိုင်ပါ — Network စစ်ပြီး Refresh လုပ်ပါ')); };
+  function query(){
+    return {
+      doc:function(){ return query(); },
+      collection:function(){ return query(); },
+      where:function(){ return query(); },
+      orderBy:function(){ return query(); },
+      limit:function(){ return query(); },
+      count:function(){ return { get:function(){ return Promise.resolve({ data:function(){ return { count:0 }; } }); } }; },
+      get:function(){ return Promise.resolve(emptySnap); },
+      set:offline, update:offline, add:offline, delete:offline,
+      onSnapshot:function(cb, errCb){ if (errCb) { try { errCb(new Error('offline')); } catch(e){} } return function(){}; }
+    };
+  }
+  return { collection:function(){ return query(); } };
+})();
 
 /* =====================================================================
    Phase 1 login — Firebase Anonymous Auth (invisible, no password,
@@ -3111,7 +3141,7 @@ try {
         playerId: order.playerId || '',
         rating: selectedRating,
         comment: commentInput.value.trim().slice(0, 300),
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        createdAt: (typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore.FieldValue) ? firebase.firestore.FieldValue.serverTimestamp() : new Date()
       });
 
       formMsg.textContent = '✓ Review အတွက် ကျေးဇူးတင်ပါသည်!';
@@ -5272,7 +5302,7 @@ finalConfirmBtn.addEventListener('click', async () => {
         totalPrice,
         paymentMethod: selectedMethod,
         status: "pending",
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        createdAt: (typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore.FieldValue) ? firebase.firestore.FieldValue.serverTimestamp() : new Date()
       });
       const firestoreTimeout = new Promise((_, reject) =>
         setTimeout(() => reject(new Error("connection timed out — network may be blocking Firebase")), 15000)
@@ -5404,6 +5434,15 @@ for (let i = 0; i < 6; i++) {
 /* PWA install */
 (function(){
   if ('serviceWorker' in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if (!hadController) return;
+      try {
+        if (sessionStorage.getItem('kds_sw_reloaded')) return;
+        sessionStorage.setItem('kds_sw_reloaded', '1');
+      } catch(e) {}
+      window.location.reload();
+    });
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
   var btn = document.getElementById('pwaInstallBtn');
