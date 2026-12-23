@@ -321,14 +321,14 @@
   .toast.success{border-color:rgba(24,169,87,0.5);color:var(--success);}
 
   /* Shop open/close ON-OFF switch */
-  .shop-status-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;}
+  .shop-status-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px;}
   .shop-switch{position:relative;display:inline-flex;flex-shrink:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
   .shop-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;}
-  .shop-switch-track{width:76px;height:42px;border-radius:999px;background:var(--danger);display:flex;align-items:center;justify-content:space-between;padding:0 11px;box-sizing:border-box;transition:background .2s;position:relative;}
-  .shop-switch-track .sw-on,.shop-switch-track .sw-off{font-size:11px;font-weight:800;color:#FFFFFF;letter-spacing:.5px;z-index:1;}
-  .shop-switch-track .sw-knob{position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.3);transition:left .2s;}
+  .shop-switch-track{width:54px;height:30px;border-radius:999px;background:var(--danger);display:flex;align-items:center;justify-content:space-between;padding:0 8px;box-sizing:border-box;transition:background .2s;position:relative;}
+  .shop-switch-track .sw-on,.shop-switch-track .sw-off{font-size:9px;font-weight:800;color:#FFFFFF;letter-spacing:.5px;z-index:1;}
+  .shop-switch-track .sw-knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.3);transition:left .2s;}
   .shop-switch input:checked + .shop-switch-track{background:var(--success);}
-  .shop-switch input:checked + .shop-switch-track .sw-knob{left:38px;}
+  .shop-switch input:checked + .shop-switch-track .sw-knob{left:27px;}
   .shop-switch input:disabled + .shop-switch-track{opacity:0.55;}
   .shop-switch input:focus-visible + .shop-switch-track{outline:2px solid var(--accent-cyan);outline-offset:2px;}
   .cat-meta-key{flex-direction:row !important;align-items:center;gap:6px !important;color:var(--text-primary) !important;}
@@ -409,18 +409,17 @@
       <div class="card" id="shopStatusCard" style="border:2px solid var(--success);">
         <div class="section-label">🏪 ဆိုင်ဖွင့် / ပိတ်</div>
         <div class="shop-status-row">
-          <div id="shopStatusBig" style="font-size:17px;font-weight:800;">🟢 ဆိုင်ဖွင့်ထားတယ်</div>
+          <div id="shopStatusBig" style="font-size:15px;font-weight:800;">🟢 ဆိုင်ဖွင့်ထားတယ်</div>
           <label class="shop-switch" title="ဆိုင် ဖွင့်/ပိတ်">
             <input type="checkbox" id="shopOpenToggle" checked aria-label="ဆိုင် ဖွင့်/ပိတ်">
             <span class="shop-switch-track"><span class="sw-on">ON</span><span class="sw-off">OFF</span><span class="sw-knob"></span></span>
           </label>
         </div>
         <div class="key-form">
-          <label for="shopClosedMsgInput" style="font-size:12.5px;font-weight:700;color:var(--text-muted);">ပိတ်တဲ့အကြောင်းရင်း (ဝယ်သူဘက်မှာ ပေါ်မယ်)</label>
+          <label for="shopClosedMsgInput" style="font-size:12.5px;font-weight:700;color:var(--text-muted);">ပိတ်တဲ့အကြောင်းရင်း</label>
           <input type="text" id="shopClosedMsgInput" class="cat-group-name" placeholder="ဥပမာ ဒီည ၁၀ နာရီမှ ပြန်ဖွင့်ပါမယ်" style="margin-bottom:0;">
           <button type="button" class="submit-btn" id="saveShopStatusBtn" style="width:auto;padding:11px 22px;font-size:14px;display:none;">💾 အကြောင်းရင်း ပြင်သိမ်းမည်</button>
         </div>
-        <p class="hint" style="margin-top:10px;">ပိတ်ချင်ရင် အကြောင်းရင်း အရင်ရေးပြီး OFF နှိပ်ပါ — တန်းသိမ်းပေးမယ်။ ဆိုင်ပိတ်ထားရင် ဝယ်သူ Order အသစ် တင်လို့မရတော့ဘူး — Order Status စစ်တာတော့ ဆက်လုပ်လို့ရတယ်။</p>
       </div>
       <div class="stats">
         <div class="stat-card"><div class="num" id="statTotal">0</div><div class="lbl">Total</div></div>
@@ -465,7 +464,6 @@
           <span class="spinner"></span>
           <span class="btn-text">Banner တင်မည်</span>
         </button>
-        <p class="hint">ပုံများကို အလိုအလျောက် ချုံ့ (compress) ပြီးမှ သိမ်းဆည်းပါမည် — အရွယ်အစားကြီးသော ပုံများ အဆင်ပြေပါသည်။</p>
       </div>
 
       <div class="card">
