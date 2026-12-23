@@ -159,6 +159,11 @@
   #loginError{
     color:var(--danger);font-size:13px;text-align:center;margin-top:12px;display:none;
   }
+  .forgot-btn{
+    display:block;margin:12px auto 0;background:none;border:none;cursor:pointer;
+    color:var(--accent-cyan);font-family:var(--font-body);font-size:13px;font-weight:700;padding:6px 10px;
+  }
+  .forgot-btn:disabled{opacity:.6;cursor:not-allowed;}
 
   /* ---------- Dashboard shell ---------- */
   #dashboard{display:none;}
@@ -386,6 +391,7 @@
       <input type="password" id="loginPassword" autocomplete="current-password" placeholder="••••••••">
     </div>
     <button class="btn" id="loginBtn">Login</button>
+    <button type="button" class="forgot-btn" id="forgotBtn">Password မေ့သွားလား?</button>
     <div id="loginError"></div>
   </div>
 
@@ -539,11 +545,41 @@ loginBtn.addEventListener('click', async () => {
   try {
     await auth.signInWithEmailAndPassword(email, password);
   } catch (err) {
+    loginError.style.color = "var(--danger)";
     loginError.textContent = "Login မှားနေပါသည် — Email/Password ကို ပြန်စစ်ပါ";
     loginError.style.display = 'block';
   } finally {
     loginBtn.disabled = false;
     loginBtn.textContent = "Login";
+  }
+});
+
+document.getElementById('forgotBtn').addEventListener('click', async () => {
+  const emailInput = document.getElementById('loginEmail');
+  const email = emailInput.value.trim();
+  const btn = document.getElementById('forgotBtn');
+  if (!email) {
+    loginError.style.color = "var(--danger)";
+    loginError.textContent = "အပေါ်မှာ Email အရင် ဖြည့်ပေးပါ";
+    loginError.style.display = 'block';
+    emailInput.focus();
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "ပို့နေတယ်…";
+  loginError.style.display = 'none';
+  try {
+    await auth.sendPasswordResetEmail(email);
+    loginError.style.color = "var(--success)";
+    loginError.textContent = "Password reset link ကို " + email + " ကို ပို့ပြီးပြီ — Inbox (Spam အပါအဝင်) စစ်ပေးပါ";
+    loginError.style.display = 'block';
+  } catch (err) {
+    loginError.style.color = "var(--danger)";
+    loginError.textContent = "Reset link ပို့မရပါ — Email မှန်မမှန် ပြန်စစ်ပါ";
+    loginError.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Password မေ့သွားလား?";
   }
 });
 
