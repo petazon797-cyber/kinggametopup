@@ -429,13 +429,13 @@
       </div>
 
       <div class="tabs">
-        <div class="tab active" data-filter="pending">Pending</div>
+        <div class="tab" data-filter="pending">Pending</div>
         <div class="tab" data-filter="completed">Completed</div>
         <div class="tab" data-filter="rejected">Rejected</div>
-        <div class="tab" data-filter="all">All</div>
+        <div class="tab active" data-filter="all">All</div>
       </div>
 
-      <div id="ordersList"></div>
+      <div id="ordersList"><div class="empty-state">Order ဖတ်နေတယ်…</div></div>
     </div>
 
 
@@ -584,18 +584,47 @@ bannersPageTab.addEventListener('click', () => showAdminPage('banners'));
    ORDERS
    ========================================================= */
 let allOrders = [];
-let currentFilter = 'pending';
+let currentFilter = 'all';
 
+let ordersLoadError = '';
+let ordersFallbackTried = false;
+function orderTimeMs(o) {
+  const ts = o && o.createdAt;
+  if (!ts) return 0;
+  if (typeof ts.toMillis === 'function') return ts.toMillis();
+  if (typeof ts.toDate === 'function') return ts.toDate().getTime();
+  const n = new Date(ts).getTime();
+  return Number.isFinite(n) ? n : 0;
+}
 function startListeningOrders() {
   unsubscribe = db.collection('orders')
     .orderBy('createdAt', 'desc')
     .limit(300)
-    .onSnapshot(snap => {
+    .onSnapshot(async snap => {
+      ordersLoadError = '';
       allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      // orderBy('createdAt') silently excludes any order doc that has no
+      // createdAt field. If that query comes back empty, read the
+      // collection plainly once so old orders still show instead of
+      // looking deleted.
+      if (allOrders.length === 0 && !ordersFallbackTried) {
+        ordersFallbackTried = true;
+        try {
+          const plain = await db.collection('orders').limit(300).get();
+          if (!plain.empty) {
+            allOrders = plain.docs.map(d => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => orderTimeMs(b) - orderTimeMs(a));
+          }
+        } catch (err) { console.error('orders fallback read failed:', err); }
+      }
+      if (allOrders.length > 0) ordersFallbackTried = false;
       renderStats();
       renderOrders();
     }, err => {
       console.error(err);
+      ordersLoadError = err.message || String(err);
+      renderOrders();
+      showToast('Order ဖတ်မရပါ: ' + ordersLoadError, 'error');
     });
 }
 
@@ -625,7 +654,9 @@ function renderOrders() {
   const filtered = allOrders.filter(o => currentFilter === 'all' || o.status === currentFilter);
 
   if (filtered.length === 0) {
-    list.innerHTML = `<div class="empty-state">Order မရှိသေးပါ</div>`;
+    list.innerHTML = ordersLoadError
+      ? `<div class="empty-state">⚠️ Order ဖတ်မရပါ — ${escapeHtml(ordersLoadError)}<br>Login ဝင်ထားတဲ့ အကောင့် မှန်မမှန် စစ်ပေးပါ။</div>`
+      : `<div class="empty-state">Order မရှိသေးပါ</div>`;
     return;
   }
 
