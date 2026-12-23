@@ -1916,15 +1916,12 @@
           </div>
         </div>
       </div>
-      <p class="hint" style="margin-top:20px;">⚠️ Password က <b>ဆိုင်အတွက် အသစ်ထားရမယ့် password</b> ပါ — Google password ကို ဒီမှာ မရိုက်ပါနဲ့။</p>
-      <p class="hint" style="margin-top:6px;">💡 <b>Guest အနေနဲ့လည်း ဝယ်လို့ရပါတယ်</b> — Login မလုပ်လည်း Order တင်နိုင်သည်။ Login လုပ်ထားရင် Order History ကို ဖုန်းပြောင်းလည်း ပြန်ရမယ်။</p>
     </div>
     <div id="loginModalUserView" style="display:none;">
       <div class="lm-avatar-lg" id="loginModalAvatar">G</div>
       <p class="lm-user-email" id="loginModalUserEmail"></p>
       <p class="lm-sub" id="loginModalUserMethod" style="margin-bottom:24px;"></p>
       <button type="button" class="email-auth-primary" id="googleLogoutBtn" style="width:100%;">Logout</button>
-      <p class="hint" style="margin-top:16px;">Order History ကို ဖုန်းပြောင်းလည်း ပြန်ရမယ်။</p>
     </div>
   </div>
 </div>
@@ -2085,10 +2082,6 @@
     <div id="afterServerSection" class="reveal-section">
 
       <div class="section-label" style="margin-top:20px;"><span class="num">3</span> <span id="packSectionLabel">Diamond Pack ရွေးရန်</span></div>
-      <div class="pack-lock-hint" id="packLockHint">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-        <span>အပေါ်က Player ID (Zone ID အပါအဝင်) ကို အရင်ဖြည့်ပါ — ပြီးမှ Pack ရွေးလို့ရပါမည်</span>
-      </div>
       <div id="categoryTabs" class="category-tabs"></div>
       <div id="packGrid"></div>
 
@@ -2174,12 +2167,10 @@
         <span class="spinner"></span>
         <span class="btn-text">အတည်ပြုရန် ဆက်သွားမည်</span>
       </button>
-      <div class="hint">Order တင်ပြီးနောက် <b>၅-၁၀ မိနစ်</b> အတွင်း Diamond ဖြည့်ပေးပါမည်။<br>ပြေစာမှားယွင်းပါက Order နောက်ကျနိုင်ပါသည်။
-        <div class="tg-contact">
+      <div class="tg-contact">
           <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;fill:#29a9eb;flex-shrink:0;"><path d="M21.94 4.11c.27-1.13-.86-2.06-1.9-1.62L2.4 10.13c-1.16.5-1.15 2.16.02 2.64l4.4 1.8 1.86 5.7c.24.73 1.14.96 1.7.44l2.6-2.42 4.5 3.36c.86.64 2.1.18 2.34-.87l3.12-16.67zM8.53 13.32l9.9-6.94c.3-.2.63.2.37.44l-8.15 7.55c-.3.28-.5.65-.55 1.06l-.28 2.2-1.29-4.3z"/></svg>
           <span>၁၀ မိနစ်အတွင်း Diamond မရောက်သေးပါက Telegram — <a href="https://t.me/kopethaung778" target="_blank" rel="noopener">@kopethaung778</a></span>
         </div>
-      </div>
 
     </div>
     </div><!-- /screenPacks -->
@@ -2304,9 +2295,8 @@
       <div id="myOrdersSection" style="margin-top:22px;">
         <div class="section-label"><span class="num">📋</span> ကျွန်တော့် Order များ <span id="liveHistoryBadge" class="live-badge" style="display:none;">Live</span></div>
         <div id="authStatusLine" class="hint" style="text-align:left;margin:0 0 12px;">🔒 Account စစ်ဆေးနေသည်…</div>
-        <p class="hint" style="text-align:left;margin:0 0 12px;">ဒီ ဖုန်းထဲမှာ တင်ထားတဲ့ Order တွေ အလိုအလျောက် မှတ်ထားပေးပါတယ်။ သင့် Account ရဲ့ Order တွေကို အလိုအလျောက် ပြပေးတယ် — အရင် Order (Account မပါတဲ့) တွေအတွက်တော့ Player ID ရိုက်ထည့်ပြီး ရှာနိုင်ပါတယ်။</p>
         <div class="field">
-          <label for="historyPlayerIdInput">Player ID (Firestore History ရှာရန်)</label>
+          <label for="historyPlayerIdInput">Player ID</label>
           <input type="text" id="historyPlayerIdInput" placeholder="ဥပမာ 12345678">
         </div>
         <div class="row" style="margin-bottom:12px;">
@@ -2323,8 +2313,7 @@
           <button type="button" class="history-filter" data-filter="rejected">✕ Rejected</button>
         </div>
         <div id="myOrdersList"></div>
-        <div id="myOrdersEmpty" class="hint" style="display:none;">မှတ်တမ်း မရှိသေးပါ — Order အသစ် တင်လိုက်ရင် ဒီနေရာမှာ အလိုအလျောက် ပေါ်လာပါမယ်။</div>
-        <div id="historyNote" class="hint" style="display:none;text-align:left;"></div>
+        <div id="myOrdersEmpty" class="hint" style="display:none;">မှတ်တမ်း မရှိသေးပါ။</div>
         <button type="button" class="new-order-btn" id="clearHistoryBtn" style="margin-top:6px;">🗑 ဒီ ဖုန်းထဲက History အားလုံး ဖျက်မည်</button>
       </div>
     </div>
@@ -4154,7 +4143,7 @@ function updatePackLockUI() {
   const locked = !isPlayerInfoValid();
   packGrid.classList.toggle('locked', locked);
   categoryTabsEl.classList.toggle('locked', locked);
-  packLockHint.classList.toggle('shown', locked);
+  if (packLockHint) packLockHint.classList.toggle('shown', locked);
   if (locked && packLockHint) {
     const idZoneOk = idPattern().test(playerIdInput.value.trim())
       && (!gameNeedsServerStep(currentGame) || ZONE_PATTERN.test(zoneIdInput.value.trim()));
@@ -4985,7 +4974,7 @@ trackOrderIdInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') ch
     });
   });
   document.getElementById('clearHistoryBtn').addEventListener('click', () => {
-    if (!confirm('ဒီ ဖုန်းထဲက Order History အားလုံး ဖျက်မှာလား? Firestore ထဲက မှတ်တမ်းကတော့ မပျက်ပါဘူး။')) return;
+    if (!confirm('ဒီ ဖုန်းထဲက Order History အားလုံး ဖျက်မှာလား?')) return;
     try { localStorage.removeItem(HISTORY_KEY); } catch (e) { /* ignore */ }
     firestoreOrders = [];
     renderMyOrders();
