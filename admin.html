@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Dashboard — King Games-Shop</title>
+<link rel="manifest" href="admin.webmanifest">
+<meta name="theme-color" content="#03142E">
+<link rel="apple-touch-icon" href="king-apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="King Admin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -357,6 +364,15 @@
     .upload-icon{font-size:22px;}
   }
 
+  /* Mobile header: theme toggle is fixed top-right, so keep Logout on
+     the left under the title instead of underneath the toggle. */
+  @media (max-width:640px){
+    header.top{flex-direction:column;align-items:flex-start;gap:10px;padding-right:96px;}
+    header.top h1{font-size:22px;}
+    header.top .who{font-size:12px;word-break:break-all;}
+    .logout-btn{align-self:flex-start;padding:7px 16px;}
+  }
+
   @media (max-width:800px){
     .stats{grid-template-columns:repeat(2,1fr);}
     .order-card{grid-template-columns:1fr;}
@@ -392,6 +408,7 @@
     </div>
     <button class="btn" id="loginBtn">Login</button>
     <button type="button" class="forgot-btn" id="forgotBtn">Password မေ့သွားလား?</button>
+    <button type="button" class="forgot-btn" id="pwaInstallBtn" style="display:none;">📲 App install လုပ်မည်</button>
     <div id="loginError"></div>
   </div>
 
@@ -1062,6 +1079,29 @@ async function loadBanners() {
     bannerListEl.innerHTML = '<div class="empty-msg">Load မအောင်မြင်ပါ</div>';
   }
 }
+</script>
+
+<script>
+/* PWA install (Admin) */
+(function(){
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+  var btn = document.getElementById('pwaInstallBtn');
+  if (!btn) return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) return;
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e; btn.style.display = 'block';
+  });
+  btn.addEventListener('click', function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; btn.style.display = 'none'; });
+  });
+  window.addEventListener('appinstalled', function(){ btn.style.display = 'none'; });
+})();
 </script>
 </body>
 </html>
