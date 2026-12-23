@@ -320,6 +320,17 @@
   .toast.error{border-color:rgba(239,68,68,0.5);color:var(--danger);}
   .toast.success{border-color:rgba(24,169,87,0.5);color:var(--success);}
 
+  /* Shop open/close ON-OFF switch */
+  .shop-status-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;}
+  .shop-switch{position:relative;display:inline-flex;flex-shrink:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .shop-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;}
+  .shop-switch-track{width:76px;height:42px;border-radius:999px;background:var(--danger);display:flex;align-items:center;justify-content:space-between;padding:0 11px;box-sizing:border-box;transition:background .2s;position:relative;}
+  .shop-switch-track .sw-on,.shop-switch-track .sw-off{font-size:11px;font-weight:800;color:#FFFFFF;letter-spacing:.5px;z-index:1;}
+  .shop-switch-track .sw-knob{position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.3);transition:left .2s;}
+  .shop-switch input:checked + .shop-switch-track{background:var(--success);}
+  .shop-switch input:checked + .shop-switch-track .sw-knob{left:38px;}
+  .shop-switch input:disabled + .shop-switch-track{opacity:0.55;}
+  .shop-switch input:focus-visible + .shop-switch-track{outline:2px solid var(--accent-cyan);outline-offset:2px;}
   .cat-meta-key{flex-direction:row !important;align-items:center;gap:6px !important;color:var(--text-primary) !important;}
   .cat-meta-key input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent-blue);cursor:pointer;}
   .key-form{display:grid;gap:8px;}
@@ -397,13 +408,19 @@
     <div id="ordersPanel">
       <div class="card" id="shopStatusCard" style="border:2px solid var(--success);">
         <div class="section-label">🏪 ဆိုင်ဖွင့် / ပိတ်</div>
-        <div id="shopStatusBig" style="font-size:17px;font-weight:800;margin-bottom:10px;">🟢 ဆိုင်ဖွင့်ထားတယ်</div>
-        <div class="key-form">
-          <label class="cat-meta-key"><input type="checkbox" id="shopOpenToggle" checked> ဆိုင်ဖွင့်ထားတယ်</label>
-          <input type="text" id="shopClosedMsgInput" class="cat-group-name" placeholder="ပိတ်ထားတဲ့ အကြောင်းပြချက် — ဥပမာ ဒီည ၁၀ နာရီမှ ပြန်ဖွင့်ပါမယ်" style="margin-bottom:0;">
-          <button type="button" class="submit-btn" id="saveShopStatusBtn" style="width:auto;padding:11px 22px;font-size:14px;">💾 သိမ်းမည်</button>
+        <div class="shop-status-row">
+          <div id="shopStatusBig" style="font-size:17px;font-weight:800;">🟢 ဆိုင်ဖွင့်ထားတယ်</div>
+          <label class="shop-switch" title="ဆိုင် ဖွင့်/ပိတ်">
+            <input type="checkbox" id="shopOpenToggle" checked aria-label="ဆိုင် ဖွင့်/ပိတ်">
+            <span class="shop-switch-track"><span class="sw-on">ON</span><span class="sw-off">OFF</span><span class="sw-knob"></span></span>
+          </label>
         </div>
-        <p class="hint" style="margin-top:10px;">ဆိုင်ပိတ်ထားရင် ဝယ်သူ Order အသစ် တင်လို့မရတော့ဘူး — Order Status စစ်တာနဲ့ အရင် Order တွေရဲ့ Key ကြည့်တာတော့ ဆက်လုပ်လို့ရတယ်။</p>
+        <div class="key-form">
+          <label for="shopClosedMsgInput" style="font-size:12.5px;font-weight:700;color:var(--text-muted);">ပိတ်တဲ့အကြောင်းရင်း (ဝယ်သူဘက်မှာ ပေါ်မယ်)</label>
+          <input type="text" id="shopClosedMsgInput" class="cat-group-name" placeholder="ဥပမာ ဒီည ၁၀ နာရီမှ ပြန်ဖွင့်ပါမယ်" style="margin-bottom:0;">
+          <button type="button" class="submit-btn" id="saveShopStatusBtn" style="width:auto;padding:11px 22px;font-size:14px;display:none;">💾 အကြောင်းရင်း ပြင်သိမ်းမည်</button>
+        </div>
+        <p class="hint" style="margin-top:10px;">ပိတ်ချင်ရင် အကြောင်းရင်း အရင်ရေးပြီး OFF နှိပ်ပါ — တန်းသိမ်းပေးမယ်။ ဆိုင်ပိတ်ထားရင် ဝယ်သူ Order အသစ် တင်လို့မရတော့ဘူး — Order Status စစ်တာတော့ ဆက်လုပ်လို့ရတယ်။</p>
       </div>
       <div class="stats">
         <div class="stat-card"><div class="num" id="statTotal">0</div><div class="lbl">Total</div></div>
@@ -739,16 +756,30 @@ async function updateStatus(docId, newStatus, btn) {
 /* ---------- Shop open / close ---------- */
 // config/shopStatus: { open, message, updatedAt }. Public read (the
 // storefront shows the closed banner from it), admin-only write.
+let savedShopOpen = true;
+let savedShopMessage = '';
 function renderShopStatus(open, message) {
   const big = document.getElementById('shopStatusBig');
   const toggle = document.getElementById('shopOpenToggle');
   const msgInput = document.getElementById('shopClosedMsgInput');
   const card = document.getElementById('shopStatusCard');
   if (!big || !toggle) return;
-  toggle.checked = open !== false;
-  if (msgInput && document.activeElement !== msgInput) msgInput.value = message || '';
-  big.textContent = open !== false ? '🟢 ဆိုင်ဖွင့်ထားတယ်' : '🔴 ဆိုင်ပိတ်ထားပါတယ်';
-  if (card) card.style.borderColor = open !== false ? 'var(--success)' : '#ff453a';
+  savedShopOpen = open !== false;
+  savedShopMessage = (message || '').trim();
+  toggle.checked = savedShopOpen;
+  if (msgInput && document.activeElement !== msgInput) msgInput.value = savedShopMessage;
+  big.textContent = savedShopOpen ? '🟢 ဆိုင်ဖွင့်ထားတယ်' : '🔴 ဆိုင်ပိတ်ထားပါတယ်';
+  if (card) card.style.borderColor = savedShopOpen ? 'var(--success)' : '#ff453a';
+  updateReasonSaveBtn();
+}
+// The reason-save button only appears while the shop is closed and the
+// reason text differs from what is saved — flipping the switch itself
+// saves immediately, so there is no separate save step for ON/OFF.
+function updateReasonSaveBtn() {
+  const btn = document.getElementById('saveShopStatusBtn');
+  const msgInput = document.getElementById('shopClosedMsgInput');
+  if (!btn || !msgInput) return;
+  btn.style.display = (!savedShopOpen && msgInput.value.trim() !== savedShopMessage) ? '' : 'none';
 }
 async function loadShopStatus() {
   try {
@@ -761,17 +792,35 @@ async function loadShopStatus() {
     }
   } catch (err) { console.error('shopStatus load failed:', err); renderShopStatus(true, ''); }
 }
-document.getElementById('saveShopStatusBtn').addEventListener('click', async () => {
-  const open = document.getElementById('shopOpenToggle').checked;
-  const message = document.getElementById('shopClosedMsgInput').value.trim();
+async function saveShopStatus(open, reasonOnly) {
+  const toggle = document.getElementById('shopOpenToggle');
   const btn = document.getElementById('saveShopStatusBtn');
+  const big = document.getElementById('shopStatusBig');
+  const message = document.getElementById('shopClosedMsgInput').value.trim();
+  toggle.disabled = true;
   btn.disabled = true;
+  if (big) big.textContent = '⏳ သိမ်းနေတယ်…';
   try {
     await db.collection('config').doc('shopStatus').set({ open, message, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
     renderShopStatus(open, message);
-    showToast(open ? 'ဆိုင်ဖွင့်လိုက်ပါပြီ' : 'ဆိုင်ပိတ်လိုက်ပါပြီ', 'success');
-  } catch (err) { console.error(err); showToast('သိမ်းခြင်း မအောင်မြင်ပါ: ' + err.message, 'error'); }
+    showToast(reasonOnly ? 'အကြောင်းရင်း ပြင်ပြီးပြီ' : (open ? '🟢 ဆိုင်ဖွင့်လိုက်ပါပြီ' : '🔴 ဆိုင်ပိတ်လိုက်ပါပြီ'), 'success');
+  } catch (err) {
+    console.error(err);
+    renderShopStatus(savedShopOpen, savedShopMessage);
+    // Keep the typed reason so a failed save does not lose it.
+    document.getElementById('shopClosedMsgInput').value = message;
+    updateReasonSaveBtn();
+    showToast('သိမ်းခြင်း မအောင်မြင်ပါ: ' + err.message, 'error');
+  }
+  toggle.disabled = false;
   btn.disabled = false;
+}
+document.getElementById('shopOpenToggle').addEventListener('change', (e) => {
+  saveShopStatus(e.target.checked, false);
+});
+document.getElementById('shopClosedMsgInput').addEventListener('input', updateReasonSaveBtn);
+document.getElementById('saveShopStatusBtn').addEventListener('click', () => {
+  saveShopStatus(false, true);
 });
 
 
