@@ -1864,6 +1864,15 @@
     .pay-chip{min-height:52px;}
   }
 
+
+  /* dollar rate box */
+  .dollar-box{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--border-glass);box-shadow:var(--shadow-soft-sm,0 4px 16px rgba(10,20,50,.06));font-size:13px;}
+  .dollar-box .db-label{font-weight:700;letter-spacing:.02em;white-space:nowrap;}
+  .dollar-box .db-rates{display:flex;gap:14px;white-space:nowrap;}
+  .dollar-box .db-rates b{color:#B8860B;font-variant-numeric:tabular-nums;}
+  html[data-theme="dark"] .dollar-box .db-rates b{color:#E9B44C;}
+  .dollar-box .db-sub{color:var(--text-muted);font-size:11px;}
+  @media (max-width:400px){.dollar-box{font-size:12px;padding:9px 12px;}.dollar-box .db-rates{gap:10px;}}
 </style>
 </head>
 <body>
@@ -1964,6 +1973,12 @@
       <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
       Refresh
     </button>
+  </div>
+
+
+  <div class="dollar-box" id="dollarBox" style="display:none;">
+    <span class="db-label">💵 ဒေါ်လာဈေး <span class="db-sub">(1 USD)</span></span>
+    <span class="db-rates"><span>ဝယ် <b id="dbBuy">—</b></span><span>ရောင်း <b id="dbSell">—</b></span></span>
   </div>
 
   <!-- FORM CARD -->
@@ -5740,6 +5755,22 @@ for (let i = 0; i < 6; i++) {
       alert('Browser menu (⋮) ကနေ "Install app" / "Add to Home screen" ကို ရွေးပါ');
     }
   });
+})();
+</script>
+
+<script>
+(function(){
+  fetch('https://costtrackproxy.kopethaung.workers.dev/',{cache:'no-store'})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      var buy=Number(d&&d.buy), sell=Number(d&&d.sell);
+      if(!(buy>0)&&!(sell>0)) return;
+      var fmt=function(n){return Math.round(n).toLocaleString('en-US')+' Ks';};
+      document.getElementById('dbBuy').textContent=fmt(buy||sell);
+      document.getElementById('dbSell').textContent=fmt(sell||buy);
+      document.getElementById('dollarBox').style.display='flex';
+    })
+    .catch(function(){});
 })();
 </script>
 </body>
