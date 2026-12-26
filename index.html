@@ -3549,6 +3549,10 @@ const MLBBBAN_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/165HkTXR8k
 const MAGICCHESS_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/165HkTXR8kc4sT8HB8KoZFoSknZ97JVAYSrxWfEd3Loc/export?format=csv&gid=1880808938";
 
 let PACKS = [];
+// Per-game Sheet load state: 'loading' | 'ready' | 'empty' | 'failed'.
+// 'empty' = Sheet read OK but zero priced packs (owner removed them) —
+// show a "no packs" message, NOT an error. 'failed' = fetch/parse error.
+const PACK_LOAD_STATE = { mlbb:'loading', hok:'loading', pubg:'loading', magicchess:'loading', mlbbban:'loading' };
 let PACKS_HOK = [];
 let PACKS_PUBG = [];
 let PACKS_MAGICCHESS = [];
@@ -3730,7 +3734,9 @@ function rowsToPacks(rows, amountColNames = ['diamond amount'], unitLabel = 'Dia
     if (!groupMap.has(lastGroup)) { groupMap.set(lastGroup, []); groupOrder.push(lastGroup); }
     groupMap.get(lastGroup).push({ label, price, icon });
   }
-  return groupOrder.map(group => ({ group, items: groupMap.get(group) }));
+  const result = groupOrder.map(group => ({ group, items: groupMap.get(group) }));
+  result.sheetParsed = true; // header+columns OK; length 0 means truly no priced packs
+  return result;
 }
 
 // Same idea as rowsToPacks(), but for sheets that also have a "Sever"
@@ -3739,7 +3745,7 @@ function rowsToPacks(rows, amountColNames = ['diamond amount'], unitLabel = 'Dia
 // Returns a flat array of {server, group, items}, plus the ordered list
 // of distinct server names found (servers), for building the picker UI.
 function rowsToPacksWithServer(rows, amountColNames = ['diamond amount'], unitLabel = 'Diamond', tabLabel = 'Sheet') {
-  if (!rows.length) return { packs: [], servers: [] };
+  if (!rows.length) return { packs: [], servers: [], sheetParsed: false };
   const amountCandidates = (Array.isArray(amountColNames) ? amountColNames : [amountColNames]).map(s => s.toLowerCase());
   const priceCandidates = ['profitable', 'price', 'sale price', 'final price', 'selling price'];
   const pkgCandidates = ['package', 'pack', 'package name'];
@@ -3753,7 +3759,7 @@ function rowsToPacksWithServer(rows, amountColNames = ['diamond amount'], unitLa
   );
   if (headerIdx === -1) {
     console.warn(`[${tabLabel}] "Package" header row not found. First row was:`, rows[0]);
-    return { packs: [], servers: [] };
+    return { packs: [], servers: [], sheetParsed: false };
   }
 
   const header = rows[headerIdx].map(h => h.trim().toLowerCase());
@@ -3770,7 +3776,7 @@ function rowsToPacksWithServer(rows, amountColNames = ['diamond amount'], unitLa
       `an amount column named one of: ${JSON.stringify(amountCandidates)}, ` +
       `and a price column named one of: ${JSON.stringify(priceCandidates)}.`
     );
-    return { packs: [], servers: [] };
+    return { packs: [], servers: [], sheetParsed: false };
   }
 
   const serversOrder = [];
@@ -3809,7 +3815,7 @@ function rowsToPacksWithServer(rows, amountColNames = ['diamond amount'], unitLa
       packs.push({ server, group, items: byServerGroup.get(key) });
     });
   });
-  return { packs, servers: serversOrder };
+  return { packs, servers: serversOrder, sheetParsed: true };
 }
 
 async function loadPacks() {
@@ -3817,9 +3823,11 @@ async function loadPacks() {
     const res = await fetch(SHEET_CSV_URL + (SHEET_CSV_URL.includes('?') ? '&' : '?') + 'ts=' + Date.now());
     if (!res.ok) throw new Error('SHEET_FETCH_FAILED');
     const parsed = rowsToPacks(parseCSV(await res.text()), ['diamond amount', 'diamond', 'amount'], 'Diamond', 'MLBB');
-    if (!parsed.length) throw new Error('SHEET_EMPTY_OR_MISFORMATTED');
+    if (!parsed.length && !parsed.sheetParsed) throw new Error('SHEET_EMPTY_OR_MISFORMATTED');
     PACKS = parsed;
+    PACK_LOAD_STATE.mlbb = parsed.length ? 'ready' : 'empty';
   } catch (err) {
+    PACK_LOAD_STATE.mlbb = 'failed';
     console.error('Google Sheet ကနေ ဈေးနှုန်း ဆွဲမရပါ, fallback ဈေးနှုန်းဟောင်း သုံးထားပါတယ်:', err);
     PACKS = FALLBACK_PACKS;
     showToast("MLBB ဈေးနှုန်းအသစ် sync မဖြစ်သေးပါ — နောက်ဆုံးသိမ်းထားသော ဈေးနှုန်းများ ပြသနေပါသည်");
@@ -3829,9 +3837,11 @@ async function loadPacks() {
     const res2 = await fetch(HOK_SHEET_CSV_URL + (HOK_SHEET_CSV_URL.includes('?') ? '&' : '?') + 'ts=' + Date.now());
     if (!res2.ok) throw new Error('HOK_SHEET_FETCH_FAILED');
     const parsed2 = rowsToPacks(parseCSV(await res2.text()), ['tokens', 'token', 'amount'], 'Token', 'HOK');
-    if (!parsed2.length) throw new Error('HOK_SHEET_EMPTY_OR_MISFORMATTED');
+    if (!parsed2.length && !parsed2.sheetParsed) throw new Error('HOK_SHEET_EMPTY_OR_MISFORMATTED');
     PACKS_HOK = parsed2;
+    PACK_LOAD_STATE.hok = parsed2.length ? 'ready' : 'empty';
   } catch (err) {
+    PACK_LOAD_STATE.hok = 'failed';
     console.error('HOK Token Sheet ကနေ ဈေးနှုန်း ဆွဲမရပါ:', err);
     PACKS_HOK = [];
     showToast("HOK Token ဈေးနှုန်း sheet ကို ဖတ်မရပါ — HOK Token tab ရဲ့ gid နှင့် column header များကို စစ်ပေးပါ");
@@ -3841,9 +3851,11 @@ async function loadPacks() {
     const res3 = await fetch(PUBG_SHEET_CSV_URL + (PUBG_SHEET_CSV_URL.includes('?') ? '&' : '?') + 'ts=' + Date.now());
     if (!res3.ok) throw new Error('PUBG_SHEET_FETCH_FAILED');
     const parsed3 = rowsToPacks(parseCSV(await res3.text()), ['uc amount', 'uc', 'amount'], 'UC', 'PUBG');
-    if (!parsed3.length) throw new Error('PUBG_SHEET_EMPTY_OR_MISFORMATTED');
+    if (!parsed3.length && !parsed3.sheetParsed) throw new Error('PUBG_SHEET_EMPTY_OR_MISFORMATTED');
     PACKS_PUBG = parsed3;
+    PACK_LOAD_STATE.pubg = parsed3.length ? 'ready' : 'empty';
   } catch (err) {
+    PACK_LOAD_STATE.pubg = 'failed';
     console.error('PUBG UC Sheet ကနေ ဈေးနှုန်း ဆွဲမရပါ, fallback ဈေးနှုန်းဟောင်း သုံးထားပါတယ်:', err);
     PACKS_PUBG = FALLBACK_PACKS_PUBG;
     showToast("PUBG UC ဈေးနှုန်းအသစ် sync မဖြစ်သေးပါ — နောက်ဆုံးသိမ်းထားသော ဈေးနှုန်းဟောင်း (fallback) ကိုပဲ ပြသနေပါသည်");
@@ -3853,9 +3865,11 @@ async function loadPacks() {
     const res5 = await fetch(MAGICCHESS_SHEET_CSV_URL + (MAGICCHESS_SHEET_CSV_URL.includes('?') ? '&' : '?') + 'ts=' + Date.now());
     if (!res5.ok) throw new Error('MAGICCHESS_SHEET_FETCH_FAILED');
     const parsed5 = rowsToPacks(parseCSV(await res5.text()), ['diamond amount', 'diamond', 'amount'], 'Diamond', 'Magic Chess Go Go');
-    if (!parsed5.length) throw new Error('MAGICCHESS_SHEET_EMPTY_OR_MISFORMATTED');
+    if (!parsed5.length && !parsed5.sheetParsed) throw new Error('MAGICCHESS_SHEET_EMPTY_OR_MISFORMATTED');
     PACKS_MAGICCHESS = parsed5;
+    PACK_LOAD_STATE.magicchess = parsed5.length ? 'ready' : 'empty';
   } catch (err) {
+    PACK_LOAD_STATE.magicchess = 'failed';
     console.error('Magic Chess Go Go Sheet ကနေ ဈေးနှုန်း ဆွဲမရပါ:', err);
     PACKS_MAGICCHESS = [];
     showToast("Magic Chess: Go Go ဈေးနှုန်း sheet ကို ဖတ်မရပါ — tab ရဲ့ gid နှင့် column header များကို စစ်ပေးပါ");
@@ -3865,10 +3879,12 @@ async function loadPacks() {
     const res4 = await fetch(MLBBBAN_SHEET_CSV_URL + (MLBBBAN_SHEET_CSV_URL.includes('?') ? '&' : '?') + 'ts=' + Date.now());
     if (!res4.ok) throw new Error('MLBBBAN_SHEET_FETCH_FAILED');
     const parsed4 = rowsToPacksWithServer(parseCSV(await res4.text()), ['diamond amount', 'diamond', 'amount'], 'Diamond', 'MLBB Ban Sever');
-    if (!parsed4.packs.length) throw new Error('MLBBBAN_SHEET_EMPTY_OR_MISFORMATTED');
+    if (!parsed4.packs.length && !parsed4.sheetParsed) throw new Error('MLBBBAN_SHEET_EMPTY_OR_MISFORMATTED');
     PACKS_BAN = parsed4.packs;
     BAN_SERVERS = parsed4.servers;
+    PACK_LOAD_STATE.mlbbban = parsed4.packs.length ? 'ready' : 'empty';
   } catch (err) {
+    PACK_LOAD_STATE.mlbbban = 'failed';
     console.error('MLBB Ban Sever Sheet ကနေ ဈေးနှုန်း ဆွဲမရပါ:', err);
     PACKS_BAN = [];
     BAN_SERVERS = [];
@@ -3876,6 +3892,7 @@ async function loadPacks() {
   }
 
   buildPackDropdown();
+  if (currentGame === 'mlbbban') renderBanServerGrid();
 }
 
 /* ---------- Pack icon rendering (custom PNG from Sheet, or default icon) ---------- */
@@ -3992,7 +4009,11 @@ function wireServerCards() {
 // needed.
 function renderBanServerGrid() {
   if (!BAN_SERVERS.length) {
-    serverGrid.innerHTML = '<div class="pack-empty-msg">Server စာရင်း Load နေသည်...</div>';
+    serverGrid.innerHTML = PACK_LOAD_STATE.mlbbban === 'empty'
+      ? '<div class="pack-empty-msg">လက်ရှိ Pack မရှိသေးပါ</div>'
+      : PACK_LOAD_STATE.mlbbban === 'failed'
+        ? '<div class="pack-empty-msg">ဈေးနှုန်းများ ဖတ်မရပါ — ခဏနေမှ ပြန်စမ်းပေးပါ</div>'
+        : '<div class="pack-empty-msg">Server စာရင်း Load နေသည်...</div>';
     return;
   }
   serverGrid.innerHTML = BAN_SERVERS.map(s => `
@@ -4177,7 +4198,12 @@ function buildPackDropdown() {
 
   const packs = activePacks();
   if (!packs.length) {
-    packGrid.innerHTML = '<div class="pack-empty-msg">ဈေးနှုန်းများ Load နေသည်...</div>';
+    const loadState = PACK_LOAD_STATE[currentGame] || 'loading';
+    packGrid.innerHTML = loadState === 'empty'
+      ? '<div class="pack-empty-msg">လက်ရှိ Pack မရှိသေးပါ</div>'
+      : loadState === 'failed'
+        ? '<div class="pack-empty-msg">ဈေးနှုန်းများ ဖတ်မရပါ — ခဏနေမှ ပြန်စမ်းပေးပါ</div>'
+        : '<div class="pack-empty-msg">ဈေးနှုန်းများ Load နေသည်...</div>';
     return;
   }
 
@@ -4219,7 +4245,7 @@ function buildPackDropdown() {
   });
 
   if (!found) {
-    packGrid.innerHTML = '<div class="pack-empty-msg">Pack မရှိသေးပါ</div>';
+    packGrid.innerHTML = '<div class="pack-empty-msg">လက်ရှိ Pack မရှိသေးပါ</div>';
   }
 }
 
